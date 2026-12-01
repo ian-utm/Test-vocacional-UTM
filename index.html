@@ -136,6 +136,15 @@ footer p b{color:var(--negro)}
 .opinion .ops3{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .opinion .ops3 .op{min-height:44px;padding:8px 16px}
 .opinion .privnota{font-size:.84rem;color:#2f5a42;margin:10px 0 14px}
+.opinion .ops5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0 4px}
+.opinion .ops5 .op{min-width:0}
+.opinion .extremos{display:none;justify-content:space-between;font-size:.78rem;color:#2f5a42;margin:0 2px 8px}
+@media(max-width:560px){.opinion .ops5 .op small{display:none}.opinion .ops5 .op{min-height:52px;justify-content:center}.opinion .extremos{display:flex}}
+.opinion .ops5 .op{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;padding:10px 4px;min-height:72px;text-align:center}
+.opinion .ops5 .op b{font-size:1.25rem;line-height:1}
+.opinion .ops5 .op small{font-size:.72rem;line-height:1.2;color:#444}
+.opinion .ops5 .op[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:#fff}
+.opinion .ops5 .op[aria-pressed="true"] small{color:#fff}
 .opinion .ok{font-weight:700;color:var(--verde-osc)}
 .linkbtn{background:none;border:0;padding:0;color:var(--verde-osc);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 .privacidad{background:#fff;border-top:1px solid var(--borde)}
@@ -282,7 +291,7 @@ p, li, .pregunta .ayuda, .alt small, .otras-mod, .perfil p, .privacidad p, .priv
   <div class="wrap">
     <h2>Privacidad y protección de datos personales</h2>
     <ul>
-      <li><b>Qué datos:</b> tu año de nacimiento y tu número de cédula, si los autorizas, junto con tus respuestas y tu resultado.</li>
+      <li><b>Qué datos:</b> tu año de nacimiento y tu número de cédula, si los autorizas, junto con tu resultado y tu nivel de satisfacción con él. Además contamos, sin datos personales, cuántas personas inician y terminan el test.</li>
       <li><b>Para qué:</b> compararlos con los datos de postulación y permanencia académica. Los resultados se publican de forma agregada.</li>
       <li><b>Reserva:</b> se guardan en la base de datos del Instituto y no se comparten con terceros.</li>
       <li><b>Es voluntario:</b> puedes hacer el test sin autorizar. Si tienes menos de 15 años, el test no registra tus datos personales.</li>
@@ -312,7 +321,7 @@ const CONFIG = {
   /* Enlace de la aplicación web de Apps Script que guarda las opiniones
      en la pestaña "Opiniones" (ver RegistroOpiniones.gs). Vacío = registro desactivado. */
   urlRegistro: "https://script.google.com/macros/s/AKfycbyiUuUgW57y1dwsVj77x6yWLKNO3c0X9YkO0QdidArewxDuIIdiPy6Vn2rv8N0HCebk/exec",
-  version: "4.7",
+  version: "5.0",
   fechaDatos: "25 de noviembre de 2026"
 };
 
@@ -465,7 +474,7 @@ function validar(){
 function siguiente(){
   const err=validar(); if(err){ $("#aviso").textContent=err; return; }
   if(paso<PASOS.length-1){ paso++; pintar(); window.scrollTo({top:0,behavior:"smooth"}); return; }
-  if(fase===1){ if(mostrarCampos()) REG.evento("fase1_fin", {afinidad:AF, indeciso:INDECISO, f1:f1Cod()}); } else mostrarResultados();
+  if(fase===1){ mostrarCampos(); } else mostrarResultados();
 }
 function atras(){
   clearTimeout(avanceAuto);
@@ -578,7 +587,6 @@ function mostrarDesempate(){
     if(grupos.some((g,gi)=>sel[gi].length!==g.cupos)){ $("#avisoCampos").textContent = "Termina de ordenar los campos."; return; }
     R.desempate = {grupos: ((R.desempate&&R.desempate.grupos)||[]).concat(grupos.map((g,gi)=>({clave:g.clave, orden:sel[gi].slice()})))};
     mostrarCampos();
-    REG.evento("fase1_fin", {afinidad:AF, indeciso:INDECISO, f1:f1Cod()});
   });
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -618,7 +626,6 @@ function mostrarCampos(){
     if(!R.campos.length){ $("#avisoCampos").textContent="Elige al menos un campo."; return; }
     R.campos.sort((a,b)=>TOP3.indexOf(a)-TOP3.indexOf(b));
     fase=2; armarFase2(); paso=0; verTest();
-    REG.evento("fase2_inicio", {campos:R.campos, usoRec:!!R.usoRec});
   });
   window.scrollTo({top:0,behavior:"smooth"});
   return true;
@@ -754,31 +761,26 @@ function mostrarResultados(){
   if(nEx) h += `<details class="desc"><summary>Carreras que no te mostramos por lo que no soportas (${nEx})</summary><ul>` +
     Object.entries(excl).sort((a,b)=>a[0].localeCompare(b[0],"es")).map(([n,m])=>`<li>${esc(n)}: implica ${m.map(x=>INCOMODA_TXT[x]).join(" y ")}.</li>`).join("") + `</ul></details>`;
   h += `<div class="acciones"><button class="btn btn-verde" id="btnGuardar">Imprimir o guardar en PDF</button><button class="btn btn-linea" id="btnCampos">← Cambiar mis campos</button><button class="btn btn-linea" id="btnOtraVez">Hacer el test otra vez</button></div>
-    <div class="opinion" id="opinion">
-      <h3>¿Te pareció acertado este resultado?</h3>
-      <div class="ops3">${["Sí","En parte","No"].map(v=>botonOpcion(v,v,OP.valoracion===v,false)).join("")}</div>
-      <div id="opEsperada" class="campo ${OP.valoracion && OP.valoracion!=="Sí"?"":"hidden"}"><label for="esperada">¿Qué carrera esperabas que te saliera? (opcional)</label>
-        <select id="esperada"><option value="">Prefiero no decir</option>${[...new Set(CARRERAS.filter(activa).map(c=>c.carrera))].sort((a,b)=>a.localeCompare(b,"es")).map(n=>`<option>${esc(n)}</option>`).join("")}</select></div>
-      <p class="privnota">Es <b>voluntario</b>. <button type="button" class="linkbtn" id="verPriv">Ver qué se registra</button></p>
-      <button class="btn btn-verde" id="btnOpinion" ${OP.valoracion?"":"disabled"}>Enviar opinión</button>
-      <div id="opEstado" class="contador"></div>
-    </div>
+    ${DATOS.autorizo ? `<div class="opinion" id="opinion">
+      <h3>¿Qué tan satisfecho o satisfecha estás con tu resultado?</h3>
+      <div class="ops5">${ESCALA.map(([n,t])=>`<button type="button" class="op sat" data-n="${n}" aria-pressed="${SAT===n}"><b>${n}</b><small>${t}</small></button>`).join("")}</div>
+      <div class="extremos"><span>1 = Nada satisfecho</span><span>5 = Muy satisfecho</span></div>
+      <div id="opEstado" class="contador">${SAT?"¡Gracias! Puedes cambiar tu respuesta.":"Toca un número del 1 al 5."}</div>
+    </div>` : ""}
     <p class="nota">Este resultado es una orientación, no un diagnóstico ni una decisión. Conversa con el equipo de orientación del Instituto de Admisión y Nivelación y revisa la malla de cada carrera antes de postular. Datos de la oferta académica actualizados al ${esc(CONFIG.fechaDatos)}.</p>`;
   $("#vistaTest").classList.add("hidden"); $("#vistaCampos").classList.add("hidden"); $("#vistaRes").classList.remove("hidden");
   $("#resultado").innerHTML = h;
   ULTIMO_TOP = top.map(t=>t.mejor.c.id);
-  REG.evento("resultado", Object.assign(respuestas(), {top:ULTIMO_TOP}));
+  REG.evento("resultado", {top:ULTIMO_TOP});
   $("#btnOtraVez").addEventListener("click", reiniciar);
   $("#btnCampos").addEventListener("click", mostrarCampos);
   prepararGuardar();
-  $("#opinion").querySelectorAll(".ops3 .op").forEach(b=>b.addEventListener("click",()=>{
-    OP.valoracion=b.dataset.c;
-    $("#opinion").querySelectorAll(".ops3 .op").forEach(x=>x.setAttribute("aria-pressed", x===b));
-    $("#opEsperada").classList.toggle("hidden", OP.valoracion==="Sí");
-    $("#btnOpinion").disabled=false;
+  if($("#opinion")) $("#opinion").querySelectorAll(".sat").forEach(b=>b.addEventListener("click",()=>{
+    SAT=+b.dataset.n;
+    $("#opinion").querySelectorAll(".sat").forEach(x=>x.setAttribute("aria-pressed", x===b));
+    REG.evento("satisfaccion", {satisfaccion:SAT});
+    $("#opEstado").textContent = EN_CLAUDE ? "Versión de prueba: aquí no se registra." : "¡Gracias! Puedes cambiar tu respuesta.";
   }));
-  $("#verPriv").addEventListener("click",()=>$("#privacidad").scrollIntoView({behavior:"smooth"}));
-  $("#btnOpinion").addEventListener("click", enviarOpinion);
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -801,7 +803,8 @@ async function prepararGuardar(){
     try{ await dl.save({filename:"resultado-test-vocacional-UTM.html", data:html}); }catch(e){}
   };
 }
-const OP = {valoracion:null};
+let SAT = null;
+const ESCALA = [[1,"Nada satisfecho"],[2,"Poco satisfecho"],[3,"Neutral"],[4,"Satisfecho"],[5,"Muy satisfecho"]];
 
 /* ===== Registro de uso (solo en la versión de Apps Script) =====
    Nada se envía antes de pulsar «Comenzar el test». El servidor decide si el registro está
@@ -841,33 +844,14 @@ const REG = (()=>{
   R_.codigo = ()=> cod || (cod = "UTM-"+azar(5));
   R_.evento = (tipo, datos)=>{
     if((!EN_APPS && !POR_POST) || !R_.sesion) return;
-    const ev = Object.assign({}, datos, {evento:tipo, version:CONFIG.version, jornada, dispositivo:disp, intento:R_.intento, sesion:R_.sesion,
-      codigo: tipo==="resultado"||tipo==="opinion" ? R_.codigo() : ""});
-    if(DATOS.autorizo && (tipo==="inicio"||tipo==="resultado")) Object.assign(ev, {cedula:DATOS.cedula, anio:DATOS.anio});
+    const ev = Object.assign({}, datos, {evento:tipo, version:CONFIG.version, sesion:R_.sesion});
+    if(DATOS.autorizo && tipo==="resultado") Object.assign(ev, {cedula:DATOS.cedula, anio:DATOS.anio});
     enviar(ev);
   };
   return R_;
 })();
-async function enviarOpinion(){
-  const est=$("#opEstado"), btn=$("#btnOpinion");
-  if((!CONFIG.urlRegistro && !EN_APPS) || EN_CLAUDE){ est.textContent = EN_CLAUDE ? "Esta es una versión de prueba: el registro de opiniones se activará cuando el test esté en el dominio institucional." : "El registro de opiniones aún no está activado en esta versión del test."; return; }
-  const datos = Object.assign({version:CONFIG.version, valoracion:OP.valoracion, esperada: OP.valoracion==="Sí" ? "" : $("#esperada").value,
-    top:ULTIMO_TOP, sesion:REG.sesion, codigo:REG.codigo()}, respuestas());
-  REG.evento("opinion", {valoracion:datos.valoracion, esperada:datos.esperada});
-  btn.disabled=true; est.textContent="Enviando…";
-  const gracias=()=>{ $("#opinion").innerHTML='<h3>¡Gracias!</h3><p class="ok">Tu opinión nos ayuda a mejorar el test.</p>'; };
-  const fallo=()=>{ btn.disabled=false; est.textContent="No se pudo enviar. Revisa tu conexión e inténtalo otra vez."; };
-  if(EN_APPS){
-    google.script.run.withSuccessHandler(r=>{ r==="ok" ? gracias() : fallo(); }).withFailureHandler(fallo).registrarOpinion(JSON.stringify(datos));
-    return;
-  }
-  try{
-    await fetch(CONFIG.urlRegistro,{method:"POST",mode:"no-cors",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(datos)});
-    $("#opinion").innerHTML='<h3>¡Gracias!</h3><p class="ok">Tu opinión nos ayuda a mejorar el test.</p>';
-  }catch(e){ btn.disabled=false; est.textContent="No se pudo enviar. Revisa tu conexión e inténtalo otra vez."; }
-}
 function reiniciar(){
-  OP.valoracion=null; ORDEN1={};
+  SAT=null; ORDEN1={};
   Object.assign(R,{f1:{}, desempate:null, campos:[], usoRec:false, f2:{}, gusta:[], noGusta:[], cuesta:[], habil:[], habNS:false, inc:{}, tecno:null, futuro:null, enMente:""});
   fase=1; armarFase1(); paso=0; verTest();
   REG.nuevoIntento();
