@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test de Orientación Vocacional | IAN – UTM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#009949; --verde-osc:#007a3a; --verde-claro:#e6f4ec;
+  --dorado:#d9ae00; --dorado-claro:#fbf4d6;
+  --negro:#111; --gris:#5b5b5b; --gris-claro:#f3f3f3; --borde:#e2e2e2;
+  --rojo:#c0392b;
+  --radio:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Montserrat",Arial,sans-serif;color:var(--negro);background:#fff;line-height:1.5;-webkit-font-smoothing:antialiased}
+.serif{font-family:"Cinzel","Trajan Pro",Georgia,serif;letter-spacing:.02em}
+button{font-family:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+/* Cabecera */
+header.top{background:#fff;border-bottom:4px solid var(--dorado)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+header.top img.utm{height:58px;width:auto}
+header.top img.ian{height:46px;width:auto}
+
+/* Portada */
+.hero{background:var(--verde);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border:38px solid rgba(217,174,0,.35);border-radius:50%}
+.hero .wrap{padding-top:56px;padding-bottom:56px;position:relative;z-index:1}
+.hero .kicker{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--dorado-claro)}
+.hero h1{font-size:clamp(1.9rem,4.6vw,3rem);margin:.35em 0 .3em;line-height:1.15}
+.hero p{max-width:900px;font-size:1.05rem;margin:0 0 1.6em;color:#f2fbf6}
+.hero ul{list-style:none;padding:0;margin:0 0 2em;display:flex;flex-wrap:wrap;gap:10px 22px;font-weight:600;font-size:.92rem}
+.hero .legal{text-align:left;font-size:.8rem;color:#e6f4ec;margin:14px 0 0;max-width:640px;line-height:1.45}
+.hero .legal a{color:var(--dorado-claro);font-weight:700}
+.codigo-res{margin:18px 0;padding:14px 16px;border:1px dashed var(--verde);border-radius:10px;background:var(--verde-claro)}
+.codigo-res b.cod{font-family:monospace;font-size:1.15rem;letter-spacing:.08em;color:var(--verde-osc)}
+.codigo-res p{margin:6px 0 0;font-size:.88rem;color:#333}
+.hero ul li::before{content:"";display:inline-block;width:9px;height:9px;background:var(--dorado);border-radius:2px;margin-right:8px;transform:rotate(45deg)}
+
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:.85em 1.6em;font-weight:700;font-size:1rem;cursor:pointer;transition:transform .08s ease, background .15s ease, box-shadow .15s}
+.btn:active{transform:translateY(1px)}
+.btn-dorado{background:var(--dorado);color:var(--negro);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.btn-dorado:hover{background:#e8bc00}
+.btn-verde{background:var(--verde);color:#fff}
+.btn-verde:hover{background:var(--verde-osc)}
+.btn-verde:disabled{background:#9fcfb3;cursor:not-allowed}
+.btn-linea{background:#fff;color:var(--verde);border:2px solid var(--verde)}
+.btn-linea:hover{background:var(--verde-claro)}
+
+/* Test */
+section.test{padding:36px 0 60px;background:var(--gris-claro);min-height:70vh}
+.card{background:#fff;border-radius:var(--radio);box-shadow:0 2px 14px rgba(0,0,0,.06);padding:30px}
+.progreso{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.progreso .barra{flex:1;height:8px;background:#e7e7e7;border-radius:99px;overflow:hidden}
+.progreso .barra span{display:block;height:100%;background:linear-gradient(90deg,var(--verde),var(--dorado));width:0;transition:width .3s}
+.progreso .txt{font-size:.85rem;font-weight:700;color:var(--gris);white-space:nowrap}
+.pregunta h2{font-size:1.35rem;margin:0 0 .25em}
+.pregunta .ayuda{color:var(--gris);margin:0 0 1.2em;font-size:.95rem}
+.gustos{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px}.gfila{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:8px 10px 8px 14px}.gfila.sig{border-color:var(--verde);background:#eef8f2}.gfila.sin{border-color:#c0392b;background:#fbefed}.gnom{font-weight:500;font-size:.93rem;overflow-wrap:break-word}.gb.op{min-height:38px;padding:6px 10px;gap:6px;font-size:.82rem;border-width:2px;border-radius:99px;white-space:nowrap}.gb.op span{font-weight:700}.gb.si[aria-pressed="true"]{border-color:var(--verde);background:var(--verde);color:#fff}.gb.no[aria-pressed="true"]{border-color:#c0392b;background:#c0392b;color:#fff}
+.opciones{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.op{display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:12px 14px;font-size:.95rem;font-weight:500;cursor:pointer;transition:border-color .12s,background .12s;color:var(--negro);min-height:54px}
+.op:hover{border-color:#b9dcc8}
+.op span:last-child{min-width:0;overflow-wrap:break-word;hyphens:manual}
+.op .marca{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid #c9c9c9;display:grid;place-items:center;font-size:14px;color:#fff;font-weight:800}
+.op[aria-pressed="true"]{border-color:var(--verde);background:var(--verde-claro)}
+.op[aria-pressed="true"] .marca{background:var(--verde);border-color:var(--verde)}
+.op[aria-pressed="true"] .marca::after{content:"✓"}
+.f1ops .op[data-orden="1"] .marca::after{content:"1"}
+.f1ops .op[data-orden="2"] .marca::after{content:"2"}
+@media(min-width:700px){.opciones.una.f1ops{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:none}}
+.f1ops .op.seg{border-color:var(--dorado);background:var(--dorado-claro)}
+.f1ops .op.seg .marca{background:var(--dorado);border-color:var(--dorado)}
+.op:disabled{opacity:.45;cursor:not-allowed}
+.contador{font-size:.85rem;font-weight:700;color:var(--verde);margin-top:12px;min-height:1.3em}
+.campo{display:block;margin-top:14px}
+.campo label{display:block;font-weight:600;margin-bottom:6px}
+.campo input[type=text]{width:100%;max-width:260px;font:inherit;padding:12px;border:2px solid var(--borde);border-radius:12px;background:#fff}
+.autoriza{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:.95rem;cursor:pointer}
+.autoriza input{width:20px;height:20px;margin-top:2px;accent-color:var(--verde)}
+.campo textarea,.campo select{width:100%;font:inherit;padding:12px;border:2px solid var(--borde);border-radius:12px;background:#fff}
+.campo textarea:focus,.campo select:focus,.op:focus-visible,.btn:focus-visible{outline:3px solid var(--dorado);outline-offset:2px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:28px;gap:12px}
+.aviso-sel{color:var(--rojo);font-size:.88rem;font-weight:600;min-height:1.2em}
+
+/* Resultados */
+.res-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px}
+.res-cab h2{margin:0;font-size:1.6rem}
+.perfil{background:var(--dorado-claro);border-left:5px solid var(--dorado);border-radius:10px;padding:16px 18px;margin-bottom:24px}
+.perfil h3{margin:0 0 6px;font-size:1rem}
+.perfil p{margin:4px 0;font-size:.95rem}
+.top3{display:grid;gap:16px}
+.carrera{border:2px solid var(--borde);border-radius:var(--radio);padding:20px 22px;background:#fff;position:relative}
+.carrera.r1{border-color:var(--verde);box-shadow:0 8px 24px rgba(0,153,73,.12)}
+.carrera .rank{position:absolute;top:-14px;left:18px;background:var(--verde);color:#fff;font-weight:800;font-size:.8rem;padding:4px 12px;border-radius:99px;letter-spacing:.04em}
+.carrera.r2 .rank,.carrera.r3 .rank{background:var(--dorado);color:var(--negro)}
+.carrera h3{margin:6px 0 2px;font-size:1.3rem}
+.carrera .fac{color:var(--gris);font-weight:600;font-size:.92rem;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--gris-claro);color:#333}
+.chip.mod{background:var(--verde);color:#fff}
+.pilares{margin:6px 0 14px;display:grid;gap:6px}.pilar{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);align-items:center;gap:10px;font-size:.82rem;font-weight:700;color:var(--gris)}.pilar .b{height:7px;border-radius:99px;background:#e9e9e9;overflow:hidden;max-width:260px}.pilar .b span{display:block;height:100%;background:var(--verde)}
+.afinidad{display:flex;align-items:center;gap:10px;margin:4px 0 12px;font-size:.85rem;font-weight:700;color:var(--gris)}
+.afinidad .b{flex:1;max-width:260px;height:7px;border-radius:99px;background:#e9e9e9;overflow:hidden}
+.afinidad .b span{display:block;height:100%;background:var(--verde)}
+ul.razones{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+ul.razones li{font-size:.94rem;padding-left:26px;position:relative}
+ul.razones li::before{position:absolute;left:0;top:0;font-weight:800}
+ul.razones li.si::before{content:"✓";color:var(--verde)}
+ul.razones li.ojo::before{content:"!";color:#b07d00;width:18px;height:18px;border-radius:50%;background:var(--dorado-claro);display:grid;place-items:center;font-size:.8rem;top:2px}
+.otras-mod{margin-top:10px;font-size:.88rem;color:var(--gris)}
+h3.sub{font-size:1.1rem;margin:32px 0 12px}
+.alts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.alt{border:1px solid var(--borde);border-radius:12px;padding:14px 16px;background:#fff}
+.alt b{display:block}
+.alt small{color:var(--gris);display:block;margin-top:2px}
+details.desc{margin-top:22px;background:#fff;border:1px solid var(--borde);border-radius:12px;padding:12px 16px}
+details.desc summary{cursor:pointer;font-weight:700}
+details.desc ul{margin:10px 0 0;padding-left:20px;font-size:.92rem;color:#333}
+.aviso-pocas{background:#fff;border:1px solid var(--dorado);border-left:5px solid var(--dorado);border-radius:10px;padding:14px 18px;margin:18px 0}
+.nota{margin-top:26px;font-size:.88rem;color:var(--gris);border-top:1px solid var(--borde);padding-top:14px}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+
+footer{background:#fff;border-top:4px solid var(--verde)}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:20px;padding-bottom:20px;flex-wrap:wrap}
+footer img{height:120px;width:auto}
+footer p{margin:0;font-size:.85rem;color:var(--gris);max-width:520px}
+footer p b{color:var(--negro)}
+.opinion{margin-top:26px;background:var(--verde-claro);border-radius:var(--radio);padding:20px 22px}
+.opinion h3{margin:0 0 4px;font-size:1.1rem}
+.opinion .ops3{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.opinion .ops3 .op{min-height:44px;padding:8px 16px}
+.opinion .privnota{font-size:.84rem;color:#2f5a42;margin:10px 0 14px}
+.opinion .ok{font-weight:700;color:var(--verde-osc)}
+.linkbtn{background:none;border:0;padding:0;color:var(--verde-osc);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.privacidad{background:#fff;border-top:1px solid var(--borde)}
+.privacidad .wrap{padding-top:22px;padding-bottom:26px}
+.privacidad h2{font-size:1.05rem;margin:0 0 8px}
+.privacidad ul{margin:0;padding-left:20px;font-size:.9rem;color:#333;display:grid;gap:6px}
+.privacidad p{font-size:.86rem;color:var(--gris);margin:10px 0 0}
+.btn-malla{display:inline-block;margin-top:14px;padding:9px 16px;border-radius:999px;border:2px solid var(--verde);color:var(--verde-osc);font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-malla:hover{background:var(--verde-claro)}
+.otras-mod a{color:var(--verde-osc);font-weight:700}
+.mini-malla{display:inline-block;margin-top:6px;font-size:.84rem;font-weight:700;color:var(--verde-osc)}
+.enlace-utm{margin:22px 0 0;padding:14px 18px;border:2px dashed var(--dorado);border-radius:12px;font-size:.95rem}
+.enlace-utm a{color:var(--verde-osc);font-weight:700}
+.opciones.una{grid-template-columns:1fr;max-width:620px}
+.franja{background:#363839;color:#b9bcbe;text-align:center;font-size:.9rem;padding:22px 20px}
+/* Texto justificado en párrafos y listas de toda la página */
+p, li, .pregunta .ayuda, .alt small, .otras-mod, .perfil p, .privacidad p, .privacidad li, footer p, .nota, .enlace-utm, .opinion .privnota{text-align:justify;text-justify:inter-word}
+.franja{text-align:center}
+@media (max-width:640px){p, li{-webkit-hyphens:auto;hyphens:auto}}
+.hidden{display:none!important}
+
+@media (max-width:640px){
+  header.top img.utm{height:42px} header.top img.ian{height:34px}
+  .card{padding:20px}
+  .opciones{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .gustos{grid-template-columns:minmax(0,1fr)}.gb.op span{display:none}.gb.op{padding:6px 12px;font-size:1rem}
+  .opciones.largas{grid-template-columns:1fr}
+  .op{font-size:.86rem;padding:10px}
+  footer img{height:90px}
+}
+@media print{
+  .hero,.nav,.acciones,section.test .progreso,#vistaTest{display:none!important}
+  section.test{background:#fff;padding:0}
+  .card{box-shadow:none;padding:0}
+  details.desc,.opinion,.privacidad,.franja{display:none!important}
+  .carrera{break-inside:avoid}
+}
+.fase-etq{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--verde);margin:0 0 6px}
+.campos{display:grid;gap:8px;margin-top:14px}
+.campo-fila{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,240px);gap:12px;align-items:center;border:2px solid var(--borde);border-radius:12px;padding:10px 14px;cursor:pointer;background:#fff}
+.rec{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:#e3f3ea;color:var(--verde-osc);border:1px solid var(--verde);font-size:.72rem;font-weight:700;vertical-align:middle}
+.campo-fila.sel{border-color:var(--verde);background:#eef8f2}
+.campo-fila input{width:20px;height:20px;accent-color:var(--verde)}
+.campo-fila .cnom b{display:block;font-size:.95rem}.campo-fila .cnom small{color:var(--gris);font-size:.8rem}
+.campo-fila .cval .b{display:block;height:8px;border-radius:99px;background:#e9e9e9;overflow:hidden}.campo-fila .cval .b span{display:block;height:100%;background:linear-gradient(90deg,var(--verde),var(--dorado))}
+.campo-fila .ctr{display:block;font-size:.8rem;font-weight:700;color:var(--gris);margin-top:4px}
+.emp{background:var(--dorado-claro);color:#6b5400;border-radius:99px;padding:1px 8px;font-weight:800}
+.orden-campos .campo-fila{width:100%;text-align:left;font:inherit;cursor:pointer;grid-template-columns:auto 1fr}
+.orden-campos .num{width:30px;height:30px;border-radius:50%;border:2px solid var(--borde);display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+.orden-campos .campo-fila.sel .num{background:var(--verde);border-color:var(--verde)}
+.nota-emp{font-size:.85rem;color:var(--gris);margin:10px 0}
+.combina{background:var(--verde-claro);border-left:5px solid var(--verde);border-radius:10px;padding:12px 16px;margin:14px 0}
+.combina p{margin:0}
+.chip.afin{background:var(--dorado-claro);color:#6b5400}.chip.campo{background:#eef3fb;color:#2a4a7a}.chip.puente{background:#f3eefb;color:#5a3a8a}
+.gb.md[aria-pressed="true"]{border-color:var(--dorado);background:var(--dorado);color:var(--negro)}
+.gfila.med{border-color:var(--dorado);background:var(--dorado-claro)}
+.gustos.inc .gb.op{font-weight:700}
+.como{background:var(--gris-claro)}
+@media (max-width:640px){ .campo-fila{grid-template-columns:auto minmax(0,1fr)} .campo-fila .cval{grid-column:2} .gustos.inc .gfila{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:10px 12px}.gustos.inc .gnom{grid-column:1/-1}.gustos.inc .gb.op{font-size:.8rem;padding:6px 8px;justify-content:center} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <img class="utm" src="data:image/png;base64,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" alt="Universidad Técnica de Manabí, fundada en 1952">
+    <img class="ian" src="data:image/jpeg;base64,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" alt="Instituto de Admisión y Nivelación">
+  </div>
+</header>
+
+<section class="hero" id="vistaInicio">
+  <div class="wrap">
+    <div class="kicker">TEST VOCACIONAL UTM</div>
+    <h1 class="serif">Descubre qué carrera de la UTM va contigo</h1>
+    <p style="text-align:left">Cuéntanos qué haces en tu día a día y te mostramos las carreras que encajan contigo.</p>
+    <ul>
+      <li>Entre 6 y 8 minutos</li>
+      <li><span id="nCarreras">74</span> carreras disponibles</li>
+    </ul>
+    <button class="btn btn-dorado" id="btnComenzar">Comenzar el test →</button>
+    <p class="legal">El tratamiento de datos se realiza de conformidad con la Ley Orgánica de Protección de Datos Personales (LOPDP). <a href="#privacidad">Privacidad y datos</a></p>
+  </div>
+</section>
+
+<section class="test hidden" id="vistaAviso">
+  <div class="wrap">
+    <div class="card">
+      <h2 class="serif">Antes de empezar</h2>
+      <p class="ayuda">El Instituto de Admisión y Nivelación de la Universidad Técnica de Manabí ofrece a los aspirantes a la educación superior este test vocacional enfocado en la oferta académica de la UTM. Tu participación es voluntaria. El test solicitará tu año de nacimiento y tu número de cédula. Para proseguir, deberás autorizar el tratamiento de estos datos, que se utilizarán específicamente para compararlos con los datos de postulación y permanencia académica, y se mantendrán reservados en la base de datos del Instituto.</p>
+      <div class="campo"><label for="anio">Año de nacimiento</label><input id="anio" type="text" inputmode="numeric" maxlength="4" placeholder="Ej.: 2008" autocomplete="off"></div>
+      <div class="campo hidden" id="boxCumplio"><label>¿Ya cumpliste 15 años?</label><div class="ops3" id="opsCumplio"></div></div>
+      <div class="hidden" id="boxCedula">
+        <div class="campo"><label for="cedula">Número de cédula</label><input id="cedula" type="text" inputmode="numeric" maxlength="10" placeholder="10 dígitos" autocomplete="off"></div>
+        <label class="autoriza"><input type="checkbox" id="chkAutoriza"> Autorizo el tratamiento de mi año de nacimiento y número de cédula para los fines indicados.</label>
+      </div>
+      <div class="nav">
+        <button class="btn btn-linea" id="btnSinAutorizar" type="button">Continuar sin autorizar</button>
+        <div class="aviso-sel" id="avisoDatos"></div>
+        <button class="btn btn-verde" id="btnIniciar" type="button">Comenzar el test →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="test hidden" id="vistaTest">
+  <div class="wrap">
+    <div class="card">
+      <div class="progreso"><div class="barra"><span id="barra"></span></div><div class="txt" id="paso">Pregunta 1 de 6</div></div>
+      <div id="pregunta" class="pregunta" aria-live="polite"></div>
+      <div class="nav">
+        <button class="btn btn-linea" id="btnAtras">← Atrás</button>
+        <div class="aviso-sel" id="aviso"></div>
+        <button class="btn btn-verde" id="btnSig">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="test hidden" id="vistaCampos">
+  <div class="wrap">
+    <div class="card" id="campos"></div>
+  </div>
+</section>
+
+<section class="test hidden" id="vistaRes">
+  <div class="wrap">
+    <div class="card" id="resultado"></div>
+  </div>
+</section>
+
+<section class="privacidad como" id="como">
+  <div class="wrap">
+    <h2>¿Cómo funciona este test?</h2>
+    <ul>
+      <li><b>Fase 1:</b> 5 preguntas sobre lo que prefieres hacer muestran tus campos de conocimiento afines.</li>
+      <li><b>Fase 2:</b> preguntas sobre esos campos, tus materias y tus habilidades eligen tus carreras.</li>
+      <li><b>Resultado:</b> combina lo que quieres, lo que te gusta y en lo que eres bueno, según los perfiles oficiales de cada carrera.</li>
+      <li><b>Ojo:</b> es una orientación, no un examen ni un diagnóstico.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="privacidad" id="privacidad">
+  <div class="wrap">
+    <h2>Privacidad y protección de datos personales</h2>
+    <ul>
+      <li><b>Qué datos:</b> tu año de nacimiento y tu número de cédula, si los autorizas, junto con tus respuestas y tu resultado.</li>
+      <li><b>Para qué:</b> compararlos con los datos de postulación y permanencia académica. Los resultados se publican de forma agregada.</li>
+      <li><b>Reserva:</b> se guardan en la base de datos del Instituto y no se comparten con terceros.</li>
+      <li><b>Es voluntario:</b> puedes hacer el test sin autorizar. Si tienes menos de 15 años, el test no registra tus datos personales.</li>
+      <li><b>Tus derechos:</b> puedes revocar tu autorización y pedir el acceso, la rectificación o la eliminación de tus datos en el Instituto de Admisión y Nivelación.</li>
+    </ul>
+    <p>Para más información sobre el tratamiento de tus datos, puedes contactarnos al correo <a href="mailto:ian@utm.edu.ec">ian@utm.edu.ec</a>.</p>
+    <p>El tratamiento de datos se realiza de conformidad con la Ley Orgánica de Protección de Datos Personales (LOPDP).</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="data:image/jpeg;base64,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" alt="Universidad que transforma, calidad que trasciende">
+    <p><b>Instituto de Admisión y Nivelación · Universidad Técnica de Manabí</b> <span class="chip" id="verChip">Versión de prueba</span><br>
+    Este test es una herramienta de orientación basada en la oferta académica oficial de la UTM (perfil de ingreso, malla y perfil de egreso de cada carrera). No reemplaza una evaluación psicológica ni la conversación con un orientador. <a href="#como" style="color:var(--verde-osc);font-weight:700">¿Cómo funciona?</a> · <a href="#privacidad" style="color:var(--verde-osc);font-weight:700">Privacidad y datos</a> · <a href="https://utm.edu.ec/oferta-academica/grado/facultades" target="_blank" rel="noopener" style="color:var(--verde-osc);font-weight:700">Oferta académica UTM</a>.</p>
+  </div>
+</footer>
+<div class="franja">© 2026 Universidad Técnica de Manabí &nbsp;|&nbsp; Instituto de Admisión y Nivelación</div>
+
+<script>
+/* ===== Configuración =====
+   Para que el test lea la matriz directamente desde Google Sheets, pega aquí el enlace
+   CSV de la pestaña "Matriz" (Archivo › Compartir › Publicar en la Web › Matriz › CSV).
+   Si queda vacío o no se puede leer, se usan los datos incluidos en esta página. */
+const CONFIG = {
+  urlMatrizCSV: "",
+  /* Enlace de la aplicación web de Apps Script que guarda las opiniones
+     en la pestaña "Opiniones" (ver RegistroOpiniones.gs). Vacío = registro desactivado. */
+  urlRegistro: "https://script.google.com/macros/s/AKfycbyiUuUgW57y1dwsVj77x6yWLKNO3c0X9YkO0QdidArewxDuIIdiPy6Vn2rv8N0HCebk/exec",
+  version: "4.7",
+  fechaDatos: "25 de noviembre de 2026"
+};
+
+let CARRERAS = [{"id": "C01", "carrera": "Administración de Empresas", "modalidad": "Híbrida", "campo": "04", "puente": "", "f2": ["A1-DIR", "A2-LID", "A3-GER"], "p": ["NEG"], "s": ["PER"], "mat": ["CON", "MAT", "LEN"], "cen": "CON", "hab": ["LOG", "ORA", "RED"], "ex": [], "al": ["ATENCION"], "tec": "Media", "estado": "Activa", "titulo": "Licenciado/a en Administración de Empresas", "duracion": "8 niveles", "url": "https://utm.edu.ec/administracion-de-empresas-modalidad-hibrida"}, {"id": "C02", "carrera": "Administración de Empresas", "modalidad": "En línea", "campo": "04", "puente": "", "f2": ["A1-DIR", "A2-LID", "A3-GER"], "p": ["NEG"], "s": ["PER"], "mat": ["CON", "MAT", "LEN"], "cen": "CON", "hab": ["LOG", "ORA", "RED"], "ex": [], "al": ["ATENCION"], "tec": "Media", "estado": "Activa", "titulo": "Licenciado/a en Administración de Empresas", "duracion": "8 niveles", "url": "https://utm.edu.ec/administracion-de-empresas-modalidad-en-linea"}, {"id": "C03", "carrera": "Contabilidad y Auditoría", "modalidad": "Híbrida", "campo": "04", "puente": "", "f2": ["A1-CNT", "A2-CUA", "A3-EST"], "p": ["NEG", "ORG"], "s": ["DAT"], "mat": ["CON", "MAT"], "cen": "CON", "hab": ["NUM", "LOG", "PLA"], "ex": [], "al": ["NUMEROS"], "tec": "Media", "estado": "Activa", "titulo": "Licenciado/a en Contabilidad y Auditoría", "duracion": "8 niveles + Trabajo de Titulación", "url": "https://utm.edu.ec/contabilidad-y-auditoria"}, {"id": "C04", "carrera": "Economía", "modalidad": "Híbrida", "campo": "03", "puente": "", "f2": ["C1-ECO", "C2-CIF", "C3-CAL"], "p": ["NEG", "DAT"], "s": ["POL"], "mat": ["MAT", "CON"], "cen": "CON", "hab": ["NUM", "PLA", "RED"], "ex": [], "al": ["NUMEROS"], "tec": "Media", "estado": "Activa", "titulo": "Economista", "duracion": "8 niveles", "url": "https://utm.edu.ec/carrera-de-economia-modalidad-hibrida"}, {"id": "C05", "carrera": "Economía", "modalidad": "En línea", "campo": "03", "puente": "", "f2": ["C1-ECO", "C2-CIF", "C3-CAL"], "p": ["NEG", "DAT"], "s": ["POL"], "mat": ["MAT", "CON"], "cen": "CON", "hab": ["NUM", "PLA", "RED"], "ex": [], "al": ["NUMEROS"], "tec": "Media", "estado": "Activa", "titulo": "Economista", "duracion": "8 niveles", "url": "https://utm.edu.ec/carrera-de-economia-modalidad-en-linea"}, {"id": "C06", "carrera": "Gastronomía", "modalidad": "Presencial", "campo": "10", "puente": "", "f2": ["V1-COC", "V2-COC", "V3-SAB"], "p": ["GAS"], "s": ["NEG"], "mat": ["LEN", "ING", "CON"], "cen": "", "hab": ["MAN", "IDI", "PLA"], "ex": [], "al": ["ATENCION", "TURNOS"], "tec": "Básica", "estado": "Activa", "titulo": "Licenciado/a en Gastronomía", "duracion": "7 niveles + Trabajo de Titulación", "url": "https://utm.edu.ec/carrera-de-gastronomia"}, {"id": "C07", "carrera": "Negocios Digitales", "modalidad": "En línea", "campo": "04", "puente": "06", "f2": ["A1-WEB", "A2-DIG", "A3-GER", "A3-TIE"], "p": ["NEG", "TEC"], "s": ["ORG"], "mat": ["CON", "MAT", "INF"], "cen": "CON", "hab": ["NUM", "PLA"], "ex": [], "al": ["TECNOVA", "PANTALLA"], "tec": "Alta", "estado": "Activa", "titulo": "Licenciado/a en Negocios Digitales", "duracion": "8 niveles", "url": "https://utm.edu.ec/carrera-de-negocios-digitales-en-linea"}, {"id": "C08", "carrera": "Turismo", "modalidad": "Híbrida", "campo": "10", "puente": "", "f2": ["V1-TUR", "V2-DES", "V3-GEN"], "p": ["TUR"], "s": ["NEG", "AMB", "PER"], "mat": ["HIS", "ING", "LEN"], "cen": "", "hab": ["ORA", "IDI", "EMP"], "ex": [], "al": ["ATENCION", "TURNOS"], "tec": "Media", "estado": "Activa", "titulo": "Licenciado/a en Turismo", "duracion": "8 niveles + Trabajo de Titulación", "url": "https://utm.edu.ec/carrera-de-turismo-modalidad-hibrida"}, {"id": "C09", "carrera": "Turismo", "modalidad": "En línea", "campo": "10", "puente": "", "f2": ["V1-TUR", "V2-DES", "V3-GEN"], "p": ["TUR"], "s": ["NEG", "AMB", "PER"], "mat": ["HIS", "ING", "LEN"], "cen": "", "hab": ["ORA", "IDI", "EMP"], "ex": [], "al": ["ATENCION", "TURNOS"], "tec": "Media", "estado": "Activa", "titulo": "Licenciado/a en Turismo", "duracion": "8 niveles + Trabajo de Titulación", "url": "https://utm.edu.ec/carrera-de-turismo-modalidad-en-linea"}, {"id": "C10", "carrera": "Bibliotecología, Documentación y Archivo", "modalidad": "Híbrida", "campo": "03", "puente": "", "f2": ["C1-INF", "C2-BIB", "C3-CLA"], "p": ["ORG"], "s": ["PER", "TEC", "ENS", "DAT"], "mat": ["LEN", "HIS", "FIL"], "cen": "", "hab": ["PLA", "RED", "EMP"], "ex": [], "al": ["ATENCION", "LECTURA"], "tec": "Media", "estado": "Activa", "titulo": "Licenciado/a en Bibliotecología, Documentación y Archivo", "duracion": "8 niveles + Trabajo de Titulación", "url": "https://utm.edu.ec/bibliotecologia"}, {"id": "C11", "carrera": "Ciencias Políticas y Gobernanza", "modalidad": "Híbrida", "campo": "03", "puente": "", "f2": ["C1-GOB", "C2-ASE", "C3-DEB"], "p": ["POL"], "s": ["DER", "PER", "DAT"], "mat": ["HIS", "FIL", "LEN"], "cen": "", "hab": ["ORA", "RED", "MEM"], "ex": [], "al": ["PUBLICO", "CONFLICTOS", "LECTURA"], "tec": "Media", "estado": "Activa", "titulo": "Licenciado/a en Ciencias Políticas y Gobernanza", "duracion": "8 niveles + Trabajo de Titulación", "url": "https://utm.edu.ec/carrera-de-ciencias-politicas-y-gobernanza-modalidad-hibrida"}, {"id": "C12", "carrera": "Derecho", "modalidad": "Híbrida", "campo": "04", "puente": "", "f2": ["A1-LEG", "A2-ARG", "A3-JUZ"], "p": ["DER"], "s": ["PER"], "mat": ["LEN", "HIS", "FIL"], "cen": "", "hab": ["ORA", "RED", "MEM"], "ex": [], "al": ["PUBLICO", "ATENCION", "CONFLICTOS", "LECTURA"], "tec": "Media", "estado": "Activa", "titulo": "Abogado/a", "duracion": "8 niveles", "url": "https://utm.edu.ec/carrera-de-derecho-modalidad-hibrida"}, {"id": "C13", "carrera": "Derecho", "modalidad": "En línea", "campo": "04", "puente": "", "f2": ["A1-LEG", "A2-ARG", "A3-JUZ"], "p": ["DER"], "s": ["PER"], "mat": ["LEN", "HIS", "FIL"], "cen": "", "hab": ["ORA", "RED", "MEM"], "ex": [], "al": ["PUBLICO", "ATENCION", "CONFLICTOS", "LECTURA"], "tec": "Media", "estado": "Activa", "titulo": "Abogado/a", "duracion": "8 niveles", "url": "https://utm.edu.ec/carrera-de-derecho-modalidad-en-linea"}, {"id": "C14", "carrera": "Psicología", "modalidad": "Presencial", "campo": "03", "puente": "", "f2": ["C1-MEN", "C2-ATE", "C3-TES"], "p": ["PER"], "s": ["SAL", "DAT", "ENS"], "mat": ["FIL", "BIO", "LEN"], "cen": "", "hab": ["EMP", "ORA"], "ex": [], "al": ["ATENCION", "CONFLICTOS"], "tec": "Media", "estado": "Activa", "titulo": "Licenciado/a en Psicología", "duracion": "8 niveles + Trabajo de Titulación", "url": "https://utm.edu.ec/psicologia"}, {"id": "C15", "carrera": "Psicología", "modalidad": "En línea", "campo": "03", "puente": "", "f2": ["C1-MEN", "C2-ATE", "C3-TES"], "p": ["PER"], "s": ["SAL", "DAT", "ENS"], "mat": ["FIL", "BIO", "LEN"], "cen": "", "hab": ["EMP", "ORA"], "ex": [], "al": ["ATENCION", "CONFLICTOS"], "tec": "Media", "estado": "Activa", "titulo": "Licenciado/a en Psicología", "duracion": "8 niveles + Trabajo de Titulación", "url": "https://utm.edu.ec/carrera-de-psicologia-modalidad-en-linea"}, {"id": "C16", "carrera": "Sociología", "modalidad": "Híbrida", "campo": "03", "puente": "", "f2": ["C1-SOC", "C2-EST", "C3-TES"], "p": ["PER", "DAT"], "s": ["POL"], "mat": ["HIS", "FIL", "LEN"], "cen": "HIS", "hab": ["RED", "PLA", "NUM"], "ex": [], "al": ["LECTURA"], "tec": "Media", "estado": "Activa", "titulo": "Licenciado/a en Sociología", "duracion": "8 niveles", "url": "https://utm.edu.ec/carrera-de-sociologia"}, {"id": "C17", "carrera": "Trabajo Social", "modalidad": "Presencial", "campo": "09", "puente": "03", "f2": ["H1-FAM", "H2-COM", "H3-DER"], "p": ["PER"], "s": ["DER"], "mat": ["HIS", "LEN"], "cen": "", "hab": ["EMP", "ORA", "RED"], "ex": [], "al": ["ATENCION", "CONFLICTOS"], "tec": "Básica", "estado": "Activa", "titulo": "Licenciado/a en Trabajo Social", "duracion": "8 niveles + Trabajo de Titulación", "url": "https://utm.edu.ec/carrera-de-trabajo-social"}, {"id": "C18", "carrera": "Trabajo Social", "modalidad": "En línea", "campo": "09", "puente": "03", "f2": ["H1-FAM", "H2-COM", "H3-DER"], "p": ["PER"], "s": ["DER"], "mat": ["HIS", "LEN"], "cen": "", "hab": ["EMP", "ORA", "RED"], "ex": [], "al": ["ATENCION", "CONFLICTOS"], "tec": "Básica", "estado": "Activa", "titulo": "Licenciado/a en Trabajo Social", "duracion": "8 niveles + Trabajo de Titulación", "url": "https://utm.edu.ec/trabajo-social-modalidad-en-linea"}, {"id": "C19", "carrera": "Educación Básica", "modalidad": "Presencial", "campo": "01", "puente": "", "f2": ["E1-BAS", "E2-TOD", "E3-PLA"], "p": ["ENS"], "s": ["PER"], "mat": ["LEN", "HIS", "MAT"], "cen": "", "hab": ["ORA", "PLA", "IDI"], "ex": [], "al": ["PUBLICO", "NINOS"], "tec": "Media", "estado": "Activa", "titulo": "Licenciado/a en Ciencias de la Educación Básica", "duracion": "8 niveles", "url": "https://utm.edu.ec/educacion-basica"}, {"id": "C20", "carrera": "Educación Básica", "modalidad": "En línea", "campo": "01", "puente": "", "f2": ["E1-BAS", "E2-TOD", "E3-PLA"], "p": ["ENS"], "s": ["PER"], "mat": ["LEN", "HIS", "MAT"], "cen": "", "hab": ["ORA", "PLA", "IDI"], "ex": [], "al": ["PUBLICO", "NINOS"], "tec": "Media", "estado": "Activa", "titulo": "Licenciado/a en Ciencias de la Educación Básica", "duracion": "8 niveles", "url": "https://utm.edu.ec/carrera-de-educacion-basica-modalidad-en-linea"}, {"id": "C21", "carrera": "Educación Inicial", "modalidad": "Presencial", "campo": "01", "puente": "", "f2": ["E1-INI", "E2-TOD", "E3-PLA"], "p": ["ENS"], "s": ["PER"], "mat": ["LEN", "ART"], "cen": "", "hab": ["EMP", "ORA", "IDI"], "ex": ["NINOS"], "al": ["PUBLICO"], "tec": "Básica", "estado": "Activa", "titulo": "Licenciado/a en Ciencias de la Educación Inicial", "duracion": "8 niveles", "url": "https://utm.edu.ec/educacion-inicial"}, {"id": "C22", "carrera": "Educación Inicial", "modalidad": "En línea", "campo": "01", "puente": "", "f2": ["E1-INI", "E2-TOD", "E3-PLA"], "p": ["ENS"], "s": ["PER"], "mat": ["LEN", "ART"], "cen": "", "hab": ["EMP", "ORA", "IDI"], "ex": ["NINOS"], "al": ["PUBLICO"], "tec": "Básica", "estado": "Activa", "titulo": "Licenciado/a en Ciencias de la Educación Inicial", "duracion": "8 niveles", "url": "https://utm.edu.ec/carrera-de-educacion-inicial-en-linea"}, {"id": "C23", "carrera": "Entrenamiento Deportivo", "modalidad": "Presencial", "campo": "10", "puente": "", "f2": ["V1-ENT", "V2-CLU", "V3-MOT"], "p": ["DEP"], "s": ["SAL", "ENS"], "mat": ["EFI", "BIO"], "cen": "EFI", "hab": ["PLA", "NUM", "RED"], "ex": [], "al": ["INTEMPERIE"], "tec": "Básica", "estado": "Activa", "titulo": "Licenciado/a en Entrenamiento Deportivo", "duracion": "8 niveles", "url": "https://utm.edu.ec/carrera-de-entrenamiento-deportivo"}, {"id": "C24", "carrera": "Pedagogía de la Actividad Física y Deporte", "modalidad": "Presencial", "campo": "01", "puente": "", "f2": ["E1-ADO", "E2-DEP", "E3-CLU"], "p": ["ENS", "DEP"], "s": ["PER"], "mat": ["EFI", "BIO"], "cen": "EFI", "hab": ["FIT", "PLA"], "ex": [], "al": ["PUBLICO", "INTEMPERIE"], "tec": "Básica", "estado": "Activa", "titulo": "Licenciado/a en Pedagogía de la Actividad Física y Deporte", "duracion": "8 niveles", "url": "https://utm.edu.ec/educacion-fisica"}, {"id": "C25", "carrera": "Pedagogía de la Lengua y Literatura", "modalidad": "Presencial", "campo": "01", "puente": "", "f2": ["E1-ADO", "E2-LEN", "E3-CON"], "p": ["ENS"], "s": ["PER"], "mat": ["LEN", "FIL", "HIS"], "cen": "LEN", "hab": ["RED", "ORA", "MEM"], "ex": [], "al": ["PUBLICO", "LECTURA"], "tec": "Media", "estado": "Activa", "titulo": "Licenciado/a en Pedagogía de la Lengua y Literatura", "duracion": "8 niveles", "url": "https://utm.edu.ec/pedagogia-de-la-lengua-y-literatura"}, {"id": "C26", "carrera": "Pedagogía de la Química y Biología", "modalidad": "Presencial", "campo": "01", "puente": "", "f2": ["E1-ADO", "E2-QB", "E3-FER"], "p": ["ENS", "LAB"], "s": ["AMB"], "mat": ["QUI", "BIO"], "cen": "", "hab": ["ORA", "IDI", "MAN"], "ex": [], "al": ["QUIMICOS", "PUBLICO"], "tec": "Media", "estado": "Activa", "titulo": "Licenciado/a en Pedagogía de la Química y Biología", "duracion": "8 niveles", "url": "https://utm.edu.ec/quimica-y-biologia"}, {"id": "C27", "carrera": "Pedagogía de las Matemáticas y la Física", "modalidad": "Presencial", "campo": "01", "puente": "", "f2": ["E1-ADO", "E2-MF", "E3-FER"], "p": ["ENS", "DAT"], "s": ["TEC"], "mat": ["MAT", "FIS"], "cen": "MAT", "hab": ["NUM", "ORA", "IDI"], "ex": [], "al": ["PUBLICO", "NUMEROS"], "tec": "Media", "estado": "Activa", "titulo": "Licenciado/a en Pedagogía de las Matemáticas y Física", "duracion": "8 niveles + Trabajo de Titulación", "url": "https://utm.edu.ec/pedagogia-de-las-ciencias-experimentales-de-las-matematicas-y-fisica"}, {"id": "C28", "carrera": "Pedagogía de los Idiomas Nacionales y Extranjeros", "modalidad": "Presencial", "campo": "01", "puente": "", "f2": ["E1-ADO", "E2-IDI", "E3-CON"], "p": ["ENS"], "s": ["PER"], "mat": ["ING", "LEN"], "cen": "ING", "hab": ["IDI", "RED", "EMP"], "ex": [], "al": ["PUBLICO"], "tec": "Media", "estado": "Activa", "titulo": "Licenciatura (la portada no detalla el título)", "duracion": "8 niveles", "url": "https://utm.edu.ec/pedagogia-de-los-idiomas-nacionales-y-extranjeros"}, {"id": "C29", "carrera": "Pedagogía Musical", "modalidad": "Presencial", "campo": "01", "puente": "", "f2": ["E1-ADO", "E2-MUS", "E3-COR"], "p": ["ENS", "MUS"], "s": ["PER"], "mat": ["ART", "LEN"], "cen": "ART", "hab": ["CRE", "LOG", "ORA"], "ex": [], "al": ["PUBLICO"], "tec": "Básica", "estado": "Activa", "titulo": "Licenciado/a en Pedagogía Musical", "duracion": "8 niveles", "url": "https://utm.edu.ec/pedagogia-musical"}, {"id": "C30", "carrera": "Psicopedagogía", "modalidad": "Presencial", "campo": "01", "puente": "03", "f2": ["E1-DIF", "E2-APR", "E3-APO"], "p": ["ENS", "PER"], "s": ["DAT"], "mat": ["LEN", "FIL"], "cen": "", "hab": ["EMP", "RED", "ORA"], "ex": [], "al": ["NINOS"], "tec": "Media", "estado": "Activa", "titulo": "Licenciado/a en Psicopedagogía", "duracion": "8 niveles", "url": "https://utm.edu.ec/psicopedagogia"}, {"id": "C31", "carrera": "Computación", "modalidad": "Presencial", "campo": "06", "puente": "", "f2": ["T1-IA", "T2-PRG", "T3-LOG"], "p": ["TEC", "DAT"], "s": [], "mat": ["MAT", "FIS", "INF"], "cen": "INF", "hab": ["LOG", "NUM"], "ex": [], "al": ["TECNOVA", "PANTALLA"], "tec": "Alta", "estado": "Activa", "titulo": "Ingeniero/a en Ciencias de la Computación", "duracion": "9 niveles + Trabajo de Titulación", "url": "https://utm.edu.ec/computacion"}, {"id": "C32", "carrera": "Realidad Virtual y Videojuegos", "modalidad": "Híbrida", "campo": "06", "puente": "", "f2": ["T1-JUE", "T2-DIS", "T3-ART"], "p": ["TEC"], "s": ["NEG"], "mat": ["MAT", "INF", "ART", "FIS"], "cen": "", "hab": ["LOG", "ESP", "CRE"], "ex": [], "al": ["TECNOVA", "PANTALLA"], "tec": "Alta", "estado": "Activa", "titulo": "Ingeniero/a en Realidad Virtual y Videojuegos", "duracion": "8 niveles", "url": "https://utm.edu.ec/realidad-virtual"}, {"id": "C33", "carrera": "Sistemas de Información", "modalidad": "Presencial", "campo": "06", "puente": "04", "f2": ["T1-EMP", "T2-NEG", "T3-PRO"], "p": ["TEC", "NEG"], "s": ["DAT", "ORG"], "mat": ["MAT", "INF", "ING"], "cen": "INF", "hab": ["NUM", "IDI", "ORA"], "ex": [], "al": ["TECNOVA", "PANTALLA"], "tec": "Alta", "estado": "Activa", "titulo": "Ingeniero/a en Sistemas de Información", "duracion": "9 niveles + Trabajo de Titulación", "url": "https://utm.edu.ec/sistemas-de-informacion"}, {"id": "C34", "carrera": "Software", "modalidad": "Presencial", "campo": "06", "puente": "", "f2": ["T1-APP", "T2-PRG", "T3-EQU"], "p": ["TEC"], "s": ["DAT"], "mat": ["MAT", "INF"], "cen": "INF", "hab": ["LOG", "NUM"], "ex": [], "al": ["TECNOVA", "PANTALLA"], "tec": "Alta", "estado": "Activa", "titulo": "Ingeniero/a en Software", "duracion": "9 niveles + Trabajo de Titulación", "url": "https://utm.edu.ec/software"}, {"id": "C35", "carrera": "Tecnologías de la Información", "modalidad": "Presencial", "campo": "06", "puente": "", "f2": ["T1-RED", "T2-NET", "T3-PRO"], "p": ["TEC"], "s": ["MAQ", "ORG", "SEG"], "mat": ["MAT", "FIS", "INF"], "cen": "INF", "hab": ["LOG", "PLA"], "ex": [], "al": ["TECNOVA", "PANTALLA"], "tec": "Alta", "estado": "Activa", "titulo": "Ingeniero/a en Tecnologías de la Información", "duracion": "9 niveles + Trabajo de Titulación", "url": "https://utm.edu.ec/tecnologias-de-informacion"}, {"id": "C36", "carrera": "Tecnologías de la Información", "modalidad": "En línea", "campo": "06", "puente": "", "f2": ["T1-RED", "T2-NET", "T3-PRO"], "p": ["TEC"], "s": ["MAQ", "ORG", "SEG"], "mat": ["MAT", "FIS", "INF"], "cen": "INF", "hab": ["LOG", "PLA"], "ex": [], "al": ["TECNOVA", "PANTALLA"], "tec": "Alta", "estado": "Activa", "titulo": "Ingeniero/a en Tecnologías de la Información", "duracion": "9 niveles + Trabajo de Titulación", "url": "https://utm.edu.ec/tecnologias-de-informacion-modalidad-en-linea"}, {"id": "C37", "carrera": "Telecomunicaciones", "modalidad": "Presencial", "campo": "07", "puente": "", "f2": ["I1-TEL", "I3-CIR", "I4-ENE"], "p": ["TEC", "MAQ"], "s": ["DAT"], "mat": ["MAT", "FIS"], "cen": "", "hab": ["NUM", "LOG"], "ex": [], "al": ["TECNOVA", "PANTALLA"], "tec": "Alta", "estado": "Activa", "titulo": "Ingeniero/a en Telecomunicaciones", "duracion": "9 niveles + Trabajo de Titulación", "url": "https://utm.edu.ec/telecomunicaciones"}, {"id": "C38", "carrera": "Bioquímica y Farmacia", "modalidad": "Presencial", "campo": "09", "puente": "", "f2": ["H1-MED", "H2-LAB", "H2-FAR", "H3-QUI"], "p": ["LAB", "IND"], "s": ["SAL"], "mat": ["QUI", "BIO", "MAT", "FIS"], "cen": "", "hab": ["PLA", "LOG"], "ex": ["QUIMICOS"], "al": ["SANGRE", "ATENCION"], "tec": "Media", "estado": "Activa", "titulo": "Bioquímico/a Farmacéutico/a", "duracion": "8 niveles", "url": "https://utm.edu.ec/bioquimica-y-farmacia"}, {"id": "C39", "carrera": "Enfermería", "modalidad": "Presencial", "campo": "09", "puente": "", "f2": ["H1-CUI", "H2-HOS", "H2-COM", "H3-CUE"], "p": ["SAL", "PER"], "s": [], "mat": ["BIO", "QUI", "MAT", "ING"], "cen": "", "hab": ["EMP", "PLA"], "ex": ["SANGRE"], "al": ["ATENCION", "TURNOS"], "tec": "Media", "estado": "Activa", "titulo": "Licenciado/a en Enfermería", "duracion": "7 niveles", "url": "https://utm.edu.ec/enfermeria"}, {"id": "C40", "carrera": "Laboratorio Clínico", "modalidad": "Presencial", "campo": "09", "puente": "", "f2": ["H1-MUE", "H2-LAB", "H3-INS"], "p": ["SAL", "LAB"], "s": [], "mat": ["BIO", "QUI", "MAT"], "cen": "BIO", "hab": ["MAN", "EMP", "ORA"], "ex": ["SANGRE", "QUIMICOS"], "al": ["TURNOS"], "tec": "Media", "estado": "Activa", "titulo": "Licenciado/a en Laboratorio Clínico", "duracion": "8 niveles + Trabajo de Titulación", "url": "https://utm.edu.ec/laboratorio-clinico"}, {"id": "C41", "carrera": "Medicina", "modalidad": "Presencial", "campo": "09", "puente": "", "f2": ["H1-DIA", "H2-HOS", "H2-CON", "H3-CUE"], "p": ["SAL"], "s": ["PER", "LAB"], "mat": ["BIO", "QUI"], "cen": "BIO", "hab": ["MEM", "EMP", "ORA"], "ex": ["SANGRE"], "al": ["ATENCION", "TURNOS"], "tec": "Media", "estado": "Activa", "titulo": "Médico/a", "duracion": "10 niveles", "url": "https://utm.edu.ec/medicina"}, {"id": "C42", "carrera": "Nutrición y Dietética", "modalidad": "Presencial", "campo": "09", "puente": "", "f2": ["H1-ALI", "H2-CON", "H3-COM"], "p": ["SAL", "GAS"], "s": ["PER"], "mat": ["BIO", "QUI"], "cen": "", "hab": ["MEM", "EMP", "RED"], "ex": [], "al": ["SANGRE", "ATENCION"], "tec": "Media", "estado": "Activa", "titulo": "Licenciado/a en Nutrición y Dietética", "duracion": "No indicada", "url": "https://utm.edu.ec/nutricion-y-dietetica"}, {"id": "C43", "carrera": "Optometría", "modalidad": "Presencial", "campo": "09", "puente": "", "f2": ["H1-VIS", "H2-CON", "H3-INS"], "p": ["SAL"], "s": ["PER", "TEC"], "mat": ["BIO", "FIS", "MAT", "QUI"], "cen": "BIO", "hab": ["NUM", "MAN", "EMP"], "ex": [], "al": ["ATENCION"], "tec": "Media", "estado": "Activa", "titulo": "Optometría (así figura en la portada)", "duracion": "8 niveles", "url": "https://utm.edu.ec/optometria"}, {"id": "C44", "carrera": "Alimentos", "modalidad": "Presencial", "campo": "07", "puente": "", "f2": ["I2-ALI", "I3-EXP", "I4-ALI"], "p": ["IND"], "s": ["LAB", "MAQ", "NEG", "SAL"], "mat": ["MAT", "QUI", "FIS", "BIO"], "cen": "", "hab": ["LOG", "PLA"], "ex": ["QUIMICOS"], "al": ["MAQUINARIA"], "tec": "Media", "estado": "Activa", "titulo": "Ingeniero/a en Alimentos", "duracion": "9 niveles", "url": "https://utm.edu.ec/ingenieria-en-alimentos"}, {"id": "C45", "carrera": "Arquitectura", "modalidad": "Presencial", "campo": "07", "puente": "", "f2": ["I1-EDI", "I3-PLA", "I4-CON"], "p": ["OBR"], "s": ["TEC"], "mat": ["MAT", "ART"], "cen": "ART", "hab": ["ESP", "CRE", "PLA"], "ex": [], "al": [], "tec": "Media", "estado": "Activa", "titulo": "Arquitecto/a", "duracion": "9 niveles", "url": "https://utm.edu.ec/arquitectura"}, {"id": "C46", "carrera": "Biotecnología", "modalidad": "Presencial", "campo": "07", "puente": "05", "f2": ["I2-BIO", "I3-EXP", "I4-CEL"], "p": ["LAB"], "s": ["IND", "AMB", "SAL", "CAM"], "mat": ["BIO", "QUI", "MAT"], "cen": "", "hab": ["MAN", "NUM"], "ex": ["QUIMICOS"], "al": [], "tec": "Media", "estado": "Activa", "titulo": "Ingeniero/a Biotecnólogo/a", "duracion": "9 niveles", "url": "https://utm.edu.ec/carrera-de-biotecnologia"}, {"id": "C47", "carrera": "Electricidad", "modalidad": "Presencial", "campo": "07", "puente": "", "f2": ["I1-ELE", "I2-MAN", "I3-CIR", "I4-ENE"], "p": ["MAQ"], "s": ["TEC", "AMB"], "mat": ["MAT", "FIS", "QUI"], "cen": "", "hab": ["NUM", "MAN", "PLA"], "ex": [], "al": ["MAQUINARIA"], "tec": "Media", "estado": "Activa", "titulo": "Ingeniero/a Eléctrico/a", "duracion": "9 niveles", "url": "https://utm.edu.ec/carrera-de-electricidad"}, {"id": "C48", "carrera": "Electrónica y Automatización", "modalidad": "Presencial", "campo": "07", "puente": "", "f2": ["I1-ROB", "I3-CIR", "I4-ENE"], "p": ["MAQ", "TEC"], "s": ["DAT", "IND"], "mat": ["MAT", "FIS", "INF"], "cen": "", "hab": ["NUM", "MAN", "ESP"], "ex": [], "al": ["TECNOVA"], "tec": "Alta", "estado": "Activa", "titulo": "Ingeniero/a en Electrónica y Automatización", "duracion": "9 niveles", "url": "https://utm.edu.ec/carrera-de-electronica-y-automatizacion"}, {"id": "C49", "carrera": "Geología", "modalidad": "Presencial", "campo": "05", "puente": "", "f2": ["N1-ROC", "N2-TER", "N3-ROC"], "p": ["LAB", "CAM"], "s": ["OBR", "AMB"], "mat": ["MAT", "FIS", "QUI"], "cen": "MAT", "hab": ["MEM", "ESP"], "ex": [], "al": ["INTEMPERIE"], "tec": "Media", "estado": "Activa", "titulo": "Ingeniero/a Geólogo/a", "duracion": "9 niveles", "url": "https://utm.edu.ec/carrera-de-geologia"}, {"id": "C50", "carrera": "Ingeniería Civil", "modalidad": "Presencial", "campo": "07", "puente": "", "f2": ["I1-OBR", "I3-PLA", "I4-CON"], "p": ["OBR"], "s": ["AMB"], "mat": ["MAT", "FIS"], "cen": "FIS", "hab": ["NUM", "LOG", "PLA"], "ex": [], "al": ["INTEMPERIE"], "tec": "Media", "estado": "Activa", "titulo": "Ingeniero/a Civil", "duracion": "9 niveles", "url": "https://utm.edu.ec/carrera-ingenieria-civil"}, {"id": "C51", "carrera": "Ingeniería Industrial", "modalidad": "Presencial", "campo": "07", "puente": "", "f2": ["I1-FAB", "I2-EFI", "I4-MET"], "p": ["IND", "MAQ"], "s": ["NEG", "TEC"], "mat": ["MAT", "FIS", "QUI"], "cen": "MAT", "hab": ["NUM", "PLA", "ORA"], "ex": [], "al": ["MAQUINARIA"], "tec": "Media", "estado": "Activa", "titulo": "Ingeniero/a Industrial", "duracion": "9 niveles + Trabajo de Titulación", "url": "https://utm.edu.ec/carrera-industrial"}, {"id": "C52", "carrera": "Ingeniería Mecánica", "modalidad": "Presencial", "campo": "07", "puente": "", "f2": ["I1-MAQ", "I2-MAN", "I3-MOT", "I4-MET"], "p": ["MAQ", "OBR"], "s": ["IND"], "mat": ["MAT", "FIS", "QUI"], "cen": "FIS", "hab": ["MAN", "PLA", "LOG"], "ex": [], "al": ["MAQUINARIA"], "tec": "Media", "estado": "Activa", "titulo": "Ingeniero/a Mecánico/a", "duracion": "9 niveles", "url": "https://utm.edu.ec/mecanica"}, {"id": "C53", "carrera": "Ingeniería Química", "modalidad": "Presencial", "campo": "07", "puente": "", "f2": ["I2-QUI", "I3-EXP", "I4-SUS"], "p": ["IND", "LAB"], "s": ["MAQ", "AMB", "NEG"], "mat": ["QUI", "MAT", "FIS"], "cen": "QUI", "hab": ["NUM", "LOG", "MAN"], "ex": ["QUIMICOS"], "al": ["MAQUINARIA"], "tec": "Media", "estado": "Activa", "titulo": "Ingeniero/a Químico/a", "duracion": "9 niveles", "url": "https://utm.edu.ec/quimica"}, {"id": "C54", "carrera": "Mecatrónica", "modalidad": "Presencial", "campo": "07", "puente": "", "f2": ["I1-ROB", "I3-MOT", "I4-MET"], "p": ["MAQ", "TEC", "IND"], "s": ["DAT"], "mat": ["MAT", "FIS"], "cen": "", "hab": ["NUM", "LOG", "MAN"], "ex": [], "al": ["TECNOVA", "MAQUINARIA"], "tec": "Alta", "estado": "Activa", "titulo": "Ingeniero/a en Mecatrónica", "duracion": "9 niveles", "url": "https://utm.edu.ec/carrera-de-mecatronica"}, {"id": "C55", "carrera": "Estadística", "modalidad": "Presencial", "campo": "05", "puente": "", "f2": ["N1-DAT", "N2-PC", "N3-ENC"], "p": ["DAT"], "s": ["TEC", "NEG"], "mat": ["MAT", "INF"], "cen": "MAT", "hab": ["NUM", "LOG", "ORA"], "ex": [], "al": ["TECNOVA", "PANTALLA", "NUMEROS"], "tec": "Alta", "estado": "Activa", "titulo": "Ingeniero/a en Estadística", "duracion": "9 niveles + Trabajo de Titulación", "url": "https://utm.edu.ec/estadistica"}, {"id": "C56", "carrera": "Física", "modalidad": "Presencial", "campo": "05", "puente": "", "f2": ["N1-ENE", "N2-LAB", "N3-PRE"], "p": ["LAB", "DAT"], "s": ["TEC", "SAL"], "mat": ["FIS", "MAT"], "cen": "FIS", "hab": ["NUM", "LOG"], "ex": [], "al": ["NUMEROS"], "tec": "Media", "estado": "Activa", "titulo": "Físico/a", "duracion": "8 niveles", "url": "https://utm.edu.ec/carrera-de-fisica"}, {"id": "C57", "carrera": "Logística y Transporte", "modalidad": "Presencial", "campo": "10", "puente": "04", "f2": ["V1-LOG", "V2-PUE", "V3-RUT"], "p": ["NEG"], "s": ["TEC", "DAT"], "mat": ["MAT", "FIS"], "cen": "MAT", "hab": ["NUM", "LOG", "PLA"], "ex": [], "al": ["NUMEROS"], "tec": "Media", "estado": "Activa", "titulo": "Ingeniero/a en Logística y Transporte", "duracion": "9 niveles", "url": "https://utm.edu.ec/carrera-de-logistica-y-transporte"}, {"id": "C58", "carrera": "Matemática Aplicada", "modalidad": "Presencial", "campo": "05", "puente": "", "f2": ["N1-MOD", "N2-PC", "N3-PRE"], "p": ["DAT"], "s": ["TEC"], "mat": ["MAT", "FIS"], "cen": "MAT", "hab": ["NUM", "LOG"], "ex": [], "al": ["TECNOVA", "PANTALLA", "NUMEROS"], "tec": "Alta", "estado": "Activa", "titulo": "Ingeniero/a Matemático/a", "duracion": "9 niveles", "url": "https://utm.edu.ec/matematica-aplicada"}, {"id": "C59", "carrera": "Química", "modalidad": "Presencial", "campo": "05", "puente": "", "f2": ["N1-SUS", "N2-LAB", "N3-ROC"], "p": ["LAB"], "s": ["AMB"], "mat": ["QUI", "MAT", "FIS"], "cen": "QUI", "hab": ["LOG", "MAN", "NUM"], "ex": ["QUIMICOS"], "al": [], "tec": "Media", "estado": "Activa", "titulo": "Químico/a", "duracion": "8 niveles", "url": "https://utm.edu.ec/carrera-de-quimica"}, {"id": "C60", "carrera": "Agroecología", "modalidad": "Presencial", "campo": "08", "puente": "", "f2": ["G1-CUL", "G2-SOS", "G3-COM"], "p": ["CAM", "AMB", "PER"], "s": ["LAB"], "mat": ["BIO", "QUI", "MAT", "FIS"], "cen": "BIO", "hab": ["LOG", "EMP", "PLA"], "ex": [], "al": ["INTEMPERIE"], "tec": "Media", "estado": "Activa", "titulo": "Ingeniero/a en Agroecología", "duracion": "9 niveles", "url": "https://utm.edu.ec/agroecologia"}, {"id": "C61", "carrera": "Agronomía", "modalidad": "Presencial", "campo": "08", "puente": "", "f2": ["G1-CUL", "G2-PRO", "G3-FIN", "G3-COM"], "p": ["CAM"], "s": ["AMB", "LAB"], "mat": ["BIO", "QUI", "MAT", "FIS"], "cen": "BIO", "hab": ["ESP", "PLA", "EMP"], "ex": [], "al": ["INTEMPERIE"], "tec": "Media", "estado": "Activa", "titulo": "Ingeniero/a Agrónomo/a", "duracion": "9 niveles", "url": "https://utm.edu.ec/agronomica"}, {"id": "C62", "carrera": "Ingeniería Ambiental", "modalidad": "Presencial", "campo": "07", "puente": "", "f2": ["I2-AMB", "I3-EXP", "I4-AGU"], "p": ["AMB"], "s": ["LAB", "CAM"], "mat": ["QUI", "BIO", "MAT", "FIS"], "cen": "", "hab": ["LOG", "PLA", "MAN"], "ex": [], "al": ["QUIMICOS", "INTEMPERIE"], "tec": "Media", "estado": "Activa", "titulo": "Ingeniero/a Ambiental", "duracion": "9 niveles", "url": "https://utm.edu.ec/ingenieria-ambiental"}, {"id": "C63", "carrera": "Ingeniería Agrícola", "modalidad": "Presencial", "campo": "08", "puente": "", "f2": ["G1-RIE", "G2-DIS", "G3-FIN"], "p": ["CAM", "MAQ"], "s": ["OBR", "AMB"], "mat": ["MAT", "FIS", "QUI"], "cen": "FIS", "hab": ["ESP", "PLA", "MAN"], "ex": [], "al": ["INTEMPERIE", "MAQUINARIA"], "tec": "Media", "estado": "Activa", "titulo": "Ingeniero/a Agrícola", "duracion": "9 niveles", "url": "https://utm.edu.ec/agricola"}, {"id": "C64", "carrera": "Tecnologías Geoespaciales", "modalidad": "Presencial", "campo": "05", "puente": "06", "f2": ["N1-MAP", "N2-TER", "N2-PC", "N3-MAP"], "p": ["TEC", "AMB"], "s": ["CAM", "DAT"], "mat": ["MAT", "FIS", "INF"], "cen": "MAT", "hab": ["ESP", "MAN", "FIT"], "ex": [], "al": ["TECNOVA", "PANTALLA", "INTEMPERIE"], "tec": "Alta", "estado": "Activa", "titulo": "Ingeniero/a en Tecnologías Geoespaciales", "duracion": "9 niveles", "url": "https://utm.edu.ec/carrera-geoespacial"}, {"id": "C65", "carrera": "Agronegocios", "modalidad": "Híbrida", "campo": "08", "puente": "04", "f2": ["G1-VEN", "G2-REN", "G3-EXP"], "p": ["NEG", "CAM"], "s": ["AMB", "PER"], "mat": ["CON", "MAT", "BIO", "QUI"], "cen": "CON", "hab": ["NUM", "ORA", "PLA"], "ex": [], "al": ["ANIMALES", "INTEMPERIE"], "tec": "Media", "estado": "Activa", "titulo": "Licenciado/a en Agronegocios", "duracion": "8 niveles", "url": "https://utm.edu.ec/carrera-de-agronegocios-modalidad-hibrida"}, {"id": "C66", "carrera": "Biodiversidad y Recursos Genéticos", "modalidad": "Presencial", "campo": "05", "puente": "", "f2": ["N1-ESP", "N2-NAT", "N3-VIV"], "p": ["AMB", "CAM"], "s": ["LAB", "ANI"], "mat": ["BIO", "QUI", "MAT", "FIS"], "cen": "BIO", "hab": ["PLA", "ORA"], "ex": [], "al": ["ANIMALES", "INTEMPERIE"], "tec": "Media", "estado": "Activa", "titulo": "Ingeniero/a en Biodiversidad y Recursos Genéticos", "duracion": "9 niveles", "url": "https://utm.edu.ec/carrera-de-biodiversidad-y-recursos-geneticos"}, {"id": "C67", "carrera": "Agroindustria", "modalidad": "Presencial", "campo": "07", "puente": "08", "f2": ["I2-ALI", "I3-PRO", "I4-CAM"], "p": ["IND", "CAM"], "s": ["LAB", "NEG", "MAQ", "AMB"], "mat": ["QUI", "MAT", "FIS", "BIO"], "cen": "", "hab": ["MAN", "PLA", "ORA"], "ex": [], "al": ["QUIMICOS", "MAQUINARIA"], "tec": "Media", "estado": "Activa", "titulo": "Ingeniero/a Agroindustrial", "duracion": "9 niveles + Trabajo de Titulación", "url": "https://utm.edu.ec/agroindustria"}, {"id": "C68", "carrera": "Zootecnia", "modalidad": "Presencial", "campo": "08", "puente": "", "f2": ["G1-GAN", "G2-PRO", "G3-FIN"], "p": ["ANI", "CAM"], "s": ["NEG"], "mat": ["BIO", "QUI", "MAT"], "cen": "BIO", "hab": ["NUM", "ORA"], "ex": ["ANIMALES"], "al": ["INTEMPERIE"], "tec": "Básica", "estado": "Activa", "titulo": "Ingeniero/a Zootecnista", "duracion": "9 niveles + Trabajo de Titulación", "url": "https://utm.edu.ec/zootecnia"}, {"id": "C69", "carrera": "Biología", "modalidad": "Presencial", "campo": "05", "puente": "", "f2": ["N1-VIV", "N2-LAB", "N3-VIV"], "p": ["LAB", "AMB"], "s": ["ANI", "CAM"], "mat": ["BIO", "QUI", "MAT"], "cen": "BIO", "hab": ["RED", "ORA"], "ex": ["ANIMALES"], "al": ["QUIMICOS"], "tec": "Media", "estado": "Activa", "titulo": "Biólogo/a", "duracion": "9 niveles", "url": "https://utm.edu.ec/carrera-de-biologia"}, {"id": "C70", "carrera": "Medicina Veterinaria", "modalidad": "Presencial", "campo": "08", "puente": "", "f2": ["G1-SAL", "G2-CUR", "G3-VET"], "p": ["ANI"], "s": ["SAL", "LAB"], "mat": ["BIO", "QUI", "MAT"], "cen": "BIO", "hab": ["MAN", "PLA", "IDI"], "ex": ["ANIMALES", "SANGRE"], "al": ["TURNOS"], "tec": "Media", "estado": "Activa", "titulo": "Médico/a Veterinario/a", "duracion": "9 niveles + Trabajo de Titulación", "url": "https://utm.edu.ec/medicina-veterinaria"}, {"id": "C71", "carrera": "Acuicultura", "modalidad": "Presencial", "campo": "08", "puente": "", "f2": ["G1-PEC", "G2-PRO", "G3-ACU"], "p": ["ANI", "CAM", "LAB"], "s": ["AMB", "NEG"], "mat": ["BIO", "QUI", "MAT"], "cen": "BIO", "hab": ["MAN", "PLA", "EMP"], "ex": ["ANIMALES"], "al": ["INTEMPERIE"], "tec": "Media", "estado": "Activa", "titulo": "Ingeniero/a Acuícola", "duracion": "9 niveles", "url": "https://utm.edu.ec/acuicultura"}, {"id": "C72", "carrera": "Recursos Naturales Renovables", "modalidad": "Presencial", "campo": "05", "puente": "", "f2": ["N1-ESP", "N2-NAT", "N3-VIV"], "p": ["AMB", "ANI"], "s": ["CAM", "LAB", "TEC"], "mat": ["BIO", "QUI", "MAT"], "cen": "BIO", "hab": ["PLA", "ORA"], "ex": [], "al": ["ANIMALES", "INTEMPERIE"], "tec": "Media", "estado": "Activa", "titulo": "Ingeniero/a en Recursos Naturales Renovables", "duracion": "9 niveles", "url": "https://utm.edu.ec/recursos-naturales-renovables"}, {"id": "C73", "carrera": "Ciberseguridad", "modalidad": "Presencial", "campo": "06", "puente": "", "f2": ["T1-SEG", "T2-DAT", "T3-ATA"], "p": ["TEC", "SEG"], "s": ["MAQ"], "mat": ["MAT", "FIS", "INF"], "cen": "INF", "hab": ["LOG", "NUM"], "ex": [], "al": ["TECNOVA", "PANTALLA"], "tec": "Alta", "estado": "Activa", "titulo": "Ingeniero/a en Ciberseguridad", "duracion": "Por confirmar", "url": "https://utm.edu.ec/oferta-academica/grado/facultades"}, {"id": "C74", "carrera": "Contabilidad y Auditoría", "modalidad": "En línea", "campo": "04", "puente": "", "f2": ["A1-CNT", "A2-CUA", "A3-EST"], "p": ["NEG", "ORG"], "s": ["DAT"], "mat": ["CON", "MAT"], "cen": "CON", "hab": ["NUM", "LOG", "PLA"], "ex": [], "al": ["NUMEROS"], "tec": "Media", "estado": "Activa", "titulo": "Licenciado/a en Contabilidad y Auditoría", "duracion": "8 niveles + Trabajo de Titulación", "url": "https://utm.edu.ec/contabilidad-y-auditoria"}];
+const CAMPOS = {"01": {"n": "Educación", "d": "Enseñar, formar y acompañar el aprendizaje de otras personas.", "frase": "la enseñanza"}, "03": {"n": "Ciencias sociales, periodismo e información", "d": "Entender a las personas, la sociedad, la economía y la información.", "frase": "el estudio de las personas y la sociedad"}, "04": {"n": "Administración de empresas y derecho", "d": "Dirigir organizaciones, manejar sus cuentas y aplicar las leyes.", "frase": "los negocios y el derecho"}, "05": {"n": "Ciencias naturales, matemáticas y estadística", "d": "Investigar la naturaleza, la materia y los números.", "frase": "la ciencia y los números"}, "06": {"n": "Tecnologías de la información y la comunicación (TIC)", "d": "Crear, programar y proteger tecnología digital.", "frase": "la tecnología"}, "07": {"n": "Ingeniería, industria y construcción", "d": "Diseñar, construir y transformar con máquinas, obras y procesos.", "frase": "la ingeniería y la producción"}, "08": {"n": "Agricultura, silvicultura, pesca y veterinaria", "d": "Producir y cuidar cultivos, animales y recursos del campo y el mar.", "frase": "el campo y los animales"}, "09": {"n": "Salud y bienestar", "d": "Cuidar la salud y el bienestar de las personas.", "frase": "la salud y el bienestar de las personas"}, "10": {"n": "Servicios", "d": "Atender, guiar, entrenar y organizar servicios para otras personas.", "frase": "los servicios a las personas"}};
+const F1 = [{"id": "F01", "t": "En tus días libres, ¿qué preferirías hacer?", "ops": [["01", "Enseñarle algo a alguien"], ["03", "Entender cómo piensa la gente"], ["04", "Planear un emprendimiento"], ["05", "Ver documentales de ciencia"], ["06", "Crear algo en la computadora"], ["07", "Armar o reparar cosas"], ["08", "Cuidar plantas o animales"], ["09", "Aprender sobre el cuerpo humano"], ["10", "Organizar un viaje con amigos"]]}, {"id": "F02", "t": "¿Qué tipo de videos verías por horas?", "ops": [["01", "Trucos para enseñar mejor"], ["03", "Por qué la gente actúa como actúa"], ["04", "Juicios famosos y leyes"], ["05", "Experimentos y misterios del universo"], ["06", "Hackers éticos y ciberseguridad"], ["07", "Cómo se construyen puentes o carros"], ["08", "El campo, el ganado o la pesca"], ["09", "Casos médicos"], ["10", "Entrenamiento deportivo"]]}, {"id": "F03", "t": "Si consigues un trabajo vacacional, ¿cuál elegirías?", "ops": [["01", "Dar clases de refuerzo"], ["03", "Ayudar en un proyecto comunitario"], ["04", "Llevar las cuentas de un negocio"], ["05", "Analizar muestras en un laboratorio"], ["06", "Configurar computadoras y redes"], ["07", "Ayudar en un taller mecánico"], ["08", "Trabajar en una finca o camaronera"], ["09", "Ayudar en un centro de salud"], ["10", "Organizar bodegas y entregas"]]}, {"id": "F04", "t": "En una brigada para ayudar a una comunidad, ¿qué te gustaría hacer?", "ops": [["01", "Dar talleres a niños y adultos"], ["03", "Estudiar los problemas del barrio"], ["04", "Orientar sobre derechos y trámites"], ["05", "Medir la calidad del agua"], ["06", "Crear una app para la brigada"], ["07", "Reparar la casa comunal"], ["08", "Enseñar a sembrar o criar animales"], ["09", "Atender a enfermos"], ["10", "Preparar la comida para todos"]]}, {"id": "F05", "t": "Te regalan un curso corto. ¿Cuál escogerías?", "ops": [["01", "Enseñar a niños pequeños"], ["03", "Entender la economía del país"], ["04", "Vender por internet"], ["05", "Estadística y datos"], ["06", "Programar videojuegos"], ["07", "Dibujo de planos"], ["08", "Cuidado de mascotas"], ["09", "Primeros auxilios"], ["10", "Guía turístico"]]}];
+const F2 = {"01": [{"id": "E1", "t": "¿A quiénes te gustaría enseñar?", "ops": [["INI", "A niños pequeños, de 0 a 5 años"], ["BAS", "A niños de escuela"], ["ADO", "A adolescentes, en una materia que me apasione"], ["DIF", "A estudiantes con dificultades para aprender"]]}, {"id": "E2", "t": "¿Qué te gustaría enseñar?", "ops": [["LEN", "Lectura, escritura y literatura"], ["QB", "Química y biología"], ["MF", "Matemáticas y física"], ["IDI", "Idiomas"], ["MUS", "Música"], ["DEP", "Deporte y actividad física"], ["APR", "Técnicas para aprender mejor, a quien le cuesta"], ["TOD", "Un poco de todo"]]}, {"id": "E3", "t": "Además de dar clases, te gustaría…", "ops": [["PLA", "Planificar las clases y diseñar materiales"], ["COR", "Dirigir un coro o una banda"], ["CLU", "Organizar clubes y competencias deportivas"], ["APO", "Evaluar y apoyar a quien se queda atrás"], ["FER", "Organizar ferias de ciencias"], ["CON", "Organizar concursos de lectura, oratoria o idiomas"]]}], "03": [{"id": "C1", "t": "¿Qué te gustaría entender mejor?", "ops": [["ECO", "Cómo funcionan la economía y los precios"], ["GOB", "Cómo se toman las decisiones de gobierno"], ["MEN", "La mente y las emociones de las personas"], ["SOC", "Cómo se organizan y cambian las comunidades"], ["INF", "Cómo se conserva y organiza el conocimiento"]]}, {"id": "C2", "t": "¿Qué trabajo te imaginas?", "ops": [["CIF", "Analizar las cifras de la economía del país"], ["ASE", "Asesorar a autoridades en políticas públicas"], ["ATE", "Evaluar y acompañar a personas en su comportamiento y emociones"], ["EST", "Hacer estudios sobre comunidades"], ["BIB", "Dirigir una biblioteca o un archivo"]]}, {"id": "C3", "t": "Con mucha información delante, prefieres…", "ops": [["CAL", "Hacer cálculos y gráficos"], ["DEB", "Debatirla y tomar una postura"], ["TES", "Escuchar los testimonios de la gente"], ["CLA", "Clasificarla para que otros la encuentren"]]}], "04": [{"id": "A1", "t": "En una empresa, te gustaría…", "ops": [["DIR", "Dirigir el equipo y tomar decisiones"], ["CNT", "Llevar la contabilidad y los impuestos"], ["WEB", "Vender por internet"], ["LEG", "Asesorar en contratos y temas legales"]]}, {"id": "A2", "t": "¿Qué te sale mejor?", "ops": [["LID", "Liderar y convencer"], ["CUA", "Revisar que los números cuadren"], ["DIG", "Probar herramientas digitales para vender"], ["ARG", "Argumentar y defender una postura"]]}, {"id": "A3", "t": "¿Dónde te ves trabajando?", "ops": [["GER", "En la gerencia de una empresa o con mi propio negocio"], ["EST", "En un estudio contable o en el área financiera"], ["JUZ", "En un juzgado o en un estudio jurídico"], ["TIE", "En una tienda en línea o una agencia digital"]]}], "05": [{"id": "N1", "t": "¿Qué te gustaría estudiar a fondo?", "ops": [["VIV", "Los seres vivos y cómo funcionan"], ["ESP", "Las especies y cómo conservarlas"], ["SUS", "Las sustancias y sus reacciones"], ["ROC", "Las rocas, los suelos y los volcanes"], ["MAP", "Los mapas, los satélites y el territorio"], ["ENE", "La energía y la materia"], ["MOD", "Los modelos matemáticos"], ["DAT", "Los datos y las encuestas"]]}, {"id": "N2", "t": "¿Dónde preferirías trabajar?", "ops": [["LAB", "En un laboratorio"], ["NAT", "En bosques, ríos o el mar"], ["TER", "En el terreno: montañas, minas o zonas de riesgo"], ["PC", "Frente a la computadora, con datos y mapas"]]}, {"id": "N3", "t": "Con los datos de una investigación, prefieres…", "ops": [["ENC", "Elegir la muestra y analizar los resultados"], ["PRE", "Crear modelos que predigan lo que pasará"], ["VIV", "Identificar y clasificar seres vivos"], ["ROC", "Analizar rocas, suelos o sustancias"], ["MAP", "Ubicarlos en mapas y analizar el territorio"]]}], "06": [{"id": "T1", "t": "¿Qué te gustaría crear o cuidar?", "ops": [["APP", "Apps y programas"], ["IA", "Algoritmos e inteligencia artificial"], ["EMP", "Sistemas para que una empresa funcione mejor"], ["RED", "Redes y servidores"], ["SEG", "La seguridad de los sistemas frente a ataques"], ["JUE", "Videojuegos y mundos virtuales"]]}, {"id": "T2", "t": "Cuando usas una app, piensas en…", "ops": [["PRG", "Cómo está programada por dentro"], ["NEG", "Cómo ayuda a un negocio"], ["NET", "Cómo se conecta a internet"], ["DAT", "Si alguien podría robar tus datos"], ["DIS", "Su diseño, sus personajes y sus animaciones"]]}, {"id": "T3", "t": "¿Qué te atrae más?", "ops": [["LOG", "La lógica y las matemáticas detrás de la tecnología"], ["EQU", "Desarrollar un producto en equipo"], ["PRO", "Dirigir proyectos de tecnología"], ["ATA", "Investigar ataques informáticos"], ["ART", "El arte digital y el diseño en 3D"]]}], "07": [{"id": "I1", "t": "¿Qué te gustaría diseñar o mejorar?", "ops": [["EDI", "Edificios y espacios"], ["OBR", "Puentes, carreteras y obras"], ["MAQ", "Máquinas y motores"], ["ROB", "Robots y sistemas automáticos"], ["ELE", "Instalaciones eléctricas y energía"], ["TEL", "Redes de comunicación y antenas"], ["FAB", "Los procesos de una fábrica"]]}, {"id": "I2", "t": "En una planta industrial, te interesaría…", "ops": [["QUI", "Transformar materias primas con procesos químicos"], ["ALI", "Producir alimentos seguros"], ["BIO", "Usar células y seres vivos para crear productos nuevos"], ["AMB", "Reducir la contaminación"], ["EFI", "Que la producción sea eficiente"], ["MAN", "Mantener las máquinas y las instalaciones"]]}, {"id": "I3", "t": "Con las manos, prefieres…", "ops": [["PLA", "Dibujar planos y maquetas"], ["CIR", "Armar circuitos"], ["MOT", "Desarmar y arreglar motores"], ["EXP", "Hacer experimentos de laboratorio"], ["PRO", "Transformar frutas, leche o granos en productos"]]}, {"id": "I4", "t": "¿Con qué materia prima te gustaría trabajar?", "ops": [["CAM", "Productos del campo"], ["ALI", "Alimentos"], ["SUS", "Sustancias químicas"], ["CEL", "Células y tejidos vivos"], ["AGU", "Agua, aire y suelo"], ["ENE", "Energía y señales"], ["CON", "Materiales de construcción"], ["MET", "Metales y piezas"]]}], "08": [{"id": "G1", "t": "¿Con qué te gustaría trabajar?", "ops": [["CUL", "Con cultivos"], ["RIE", "Con maquinaria y sistemas de riego"], ["VEN", "Vendiendo productos del campo"], ["GAN", "Con ganado y animales de granja"], ["PEC", "Con peces y camarones"], ["SAL", "Con la salud de los animales"]]}, {"id": "G2", "t": "¿Qué te importa más?", "ops": [["PRO", "Producir más y mejor"], ["SOS", "Producir de forma sostenible, cuidando la naturaleza"], ["REN", "Que el negocio sea rentable"], ["CUR", "Curar y prevenir enfermedades de los animales"], ["DIS", "Diseñar el riego y la maquinaria"]]}, {"id": "G3", "t": "¿Dónde te ves trabajando?", "ops": [["FIN", "En una finca o una hacienda"], ["VET", "En un consultorio o una clínica veterinaria"], ["ACU", "En una camaronera o un criadero de peces"], ["EXP", "En una empresa que comercializa o exporta"], ["COM", "Asesorando a agricultores y comunidades"]]}], "09": [{"id": "H1", "t": "¿Cómo te gustaría ayudar?", "ops": [["DIA", "Diagnosticando y tratando enfermedades"], ["CUI", "Cuidando al paciente día a día"], ["MUE", "Analizando muestras en un laboratorio"], ["VIS", "Cuidando la visión"], ["ALI", "Mejorando la alimentación de las personas"], ["MED", "Creando y controlando medicamentos"], ["FAM", "Apoyando a familias con problemas sociales"]]}, {"id": "H2", "t": "¿Dónde te ves trabajando?", "ops": [["HOS", "En un hospital"], ["LAB", "En un laboratorio"], ["CON", "En un consultorio"], ["FAR", "En una farmacia o una industria farmacéutica"], ["COM", "En la comunidad, visitando hogares"]]}, {"id": "H3", "t": "¿Qué te atrae más?", "ops": [["CUE", "El cuerpo humano y sus enfermedades"], ["QUI", "La química de los medicamentos"], ["INS", "Los instrumentos de diagnóstico"], ["COM", "La relación entre la comida y la salud"], ["DER", "Los derechos y el bienestar de las personas"]]}], "10": [{"id": "V1", "t": "¿Qué te gustaría hacer?", "ops": [["COC", "Cocinar y crear platos"], ["TUR", "Guiar a turistas y organizar viajes"], ["ENT", "Entrenar a deportistas"], ["LOG", "Organizar el transporte y las entregas"]]}, {"id": "V2", "t": "¿Dónde te ves trabajando?", "ops": [["COC", "En la cocina de un restaurante"], ["DES", "En un hotel, una agencia de viajes o un destino turístico"], ["CLU", "En un club o un equipo deportivo"], ["PUE", "En un puerto, un aeropuerto o una bodega"]]}, {"id": "V3", "t": "¿Qué te sale mejor?", "ops": [["SAB", "Combinar sabores"], ["GEN", "Conversar con gente de otros lugares"], ["MOT", "Motivar a otros a superarse físicamente"], ["RUT", "Planificar rutas y tiempos"]]}]};
+const FUTURO = Object.fromEntries([["NEG", "Con mi propio negocio o empresa", ["NEG"]], ["JUZ", "En un juzgado o un estudio jurídico", ["DER"]], ["GOB", "En una institución pública o en el gobierno", ["POL"]], ["LAB", "Investigando en un laboratorio", ["LAB"]], ["DAT", "Analizando datos y números", ["DAT"]], ["ENS", "Enseñando en una escuela, colegio o universidad", ["ENS"]], ["CAM", "En el campo, el mar o al aire libre", ["CAM", "AMB"]], ["SAL", "En un hospital, clínica o centro de salud", ["SAL"]], ["ANI", "Cuidando o criando animales", ["ANI"]], ["TEC", "Creando tecnología, apps o videojuegos", ["TEC"]], ["SEG", "Protegiendo la información de empresas o instituciones", ["SEG"]], ["OBR", "Diseñando o construyendo obras o máquinas", ["OBR", "MAQ"]], ["IND", "Trabajando en una fábrica, planta o industria", ["IND"]], ["PER", "Ayudando a personas o comunidades", ["PER"]], ["DEP", "Entrenando o enseñando deporte", ["DEP"]], ["MUS", "Haciendo o enseñando música", ["MUS"]], ["TUR", "Atendiendo turistas o en una agencia de viajes", ["TUR"]], ["GAS", "Cocinando en mi restaurante o en mi propio negocio", ["GAS"]], ["ORG", "Organizando información, archivos o datos", ["ORG"]], ["NS", "Todavía no lo sé", []]].map(([k,t,c])=>[k,{t,c}]));
+
+const MATERIAS = {MAT:"Matemática",FIS:"Física",QUI:"Química",BIO:"Biología / anatomía",LEN:"Lengua y literatura",ING:"Inglés",HIS:"Estudios sociales",FIL:"Filosofía",EFI:"Educación física",ART:"Artes",CON:"Contabilidad o emprendimiento",INF:"Informática"};
+const INCOMODA = {"SANGRE": "Ver sangre o heridas", "ANIMALES": "Manipular animales", "QUIMICOS": "Trabajar con sustancias químicas", "NINOS": "Trabajar con niños pequeños", "PUBLICO": "Hablar en público", "ATENCION": "Atender a clientes, pacientes o usuarios", "CONFLICTOS": "Lidiar con conflictos personales de otros", "PANTALLA": "Pasar mucho tiempo en la computadora", "TECNOVA": "Usar nuevas herramientas tecnológicas", "NUMEROS": "Hacer cálculos y trabajar con números", "LECTURA": "Leer y redactar documentos largos", "INTEMPERIE": "Trabajar al aire libre o hacer esfuerzo físico intenso", "MAQUINARIA": "Trabajar con maquinaria pesada o en ambientes con ruido", "TURNOS": "Trabajar en turnos de noche, fines de semana o feriados"};
+const HABILIDADES = {NUM:"Hacer cálculos y trabajar con números",LOG:"Usar la lógica y resolver problemas",RED:"Redactar y expresarme por escrito",ORA:"Hablar en público",IDI:"Aprender idiomas",MEM:"Memorizar teoría",ESP:"Dibujar, diseñar o imaginar formas",MAN:"Armar o reparar cosas con las manos",EMP:"Escuchar y entender a los demás",PLA:"Organizar y planificar",FIT:"Rendir en actividades físicas",CRE:"Tocar un instrumento musical"};
+const TECNO = {ALTO:"Me encanta: aprendo programas y herramientas nuevas con facilidad",MEDIO:"La uso sin problema para estudiar y comunicarme",BAJO:"Prefiero usarla lo menos posible"};
+const minus = s => s.charAt(0).toLowerCase()+s.slice(1);
+const INCOMODA_TXT = Object.fromEntries(Object.entries(INCOMODA).map(([k,v])=>[k,minus(v)]));
+
+/* Pesos (pestaña «Códigos», reglas). Ajustados con las simulaciones de validación. */
+const PESOS = {afinidad:0.25, campo:0.60, futuro:0.15, pilar:6, empateCampos:10, indeciso:15, empateCarreras:0.5, minRecomendado:30};
+const TRAMOS = [[75,"Alta"],[55,"Media-alta"],[35,"Media"],[15,"Media-baja"],[0,"Baja"]];
+const tramo = p => TRAMOS.find(([m])=>p>=m)[1];
+
+const R = {f1:{}, campos:[], f2:{}, gusta:[], noGusta:[], cuesta:[], habil:[], habNS:false, inc:{}, tecno:null, futuro:null, enMente:""};
+let fase = 1, paso = 0, PASOS = [];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function activa(c){ return (c.estado||"Activa").trim().toLowerCase()!=="inactiva"; }
+function botonOpcion(codigo, texto, activo, deshab){
+  return `<button type="button" class="op" data-c="${esc(codigo)}" aria-pressed="${activo}" ${deshab?"disabled":""}><span class="marca"></span><span>${esc(texto)}</span></button>`;
+}
+
+/* ===== Pasos ===== */
+const COMUNES = [
+ {tipo:"gustos", titulo:"¿Qué materias te gustan y cuáles no?", ayuda:"Marca hasta 3 que te gustan 👍 y, si quieres, hasta 3 que no te gustan 👎. No importa si te va bien o mal en ellas: eso lo preguntamos después.", max:3},
+ {tipo:"cuesta", titulo:"¿Qué materias te cuestan más?", ayuda:"Elige hasta 3. Puedes marcar una que te guste aunque te cueste. Si ninguna te cuesta, sigue sin marcar.", max:3},
+ {tipo:"habil", titulo:"¿En qué eres bueno?", ayuda:"Elige hasta 3 cosas que se te dan bien, aunque no sean tus materias favoritas. Si no estás seguro, elige «Todavía no lo sé».", max:3},
+ {tipo:"incomoda", titulo:"¿Algo de esto te incomoda?", ayuda:"Marca solo lo que te afecte: «Me incomoda» si podrías tolerarlo, o «No lo soporto» si de verdad no podrías. Lo que no marques se entiende como que te da igual."},
+ {tipo:"tecno", titulo:"¿Cómo te llevas con la tecnología?", ayuda:"Hay carreras que exigen mucho manejo de programas y herramientas digitales, y otras que no tanto."},
+ {tipo:"futuro", titulo:"¿Cómo te ves dentro de 10 años?", ayuda:"Elige la opción que más se parezca a lo que imaginas."},
+];
+let ORDEN1 = {};
+function mezclar(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function armarFase1(){
+  F1.forEach(q=>{ if(!ORDEN1[q.id]) ORDEN1[q.id]=mezclar(q.ops.map((o,i)=>i)); });
+  PASOS = F1.map(q=>({tipo:"f1", q}));
+}
+function armarFase2(){
+  PASOS = [];
+  R.campos.forEach(k=>F2[k].forEach(q=>PASOS.push({tipo:"f2", campo:k, q})));
+  COMUNES.forEach(p=>PASOS.push(p));
+}
+
+function pintar(){
+  const p = PASOS[paso];
+  $("#paso").textContent = `Fase ${fase} · Pregunta ${paso+1} de ${PASOS.length}`;
+  $("#barra").style.width = (paso/PASOS.length*100)+"%";
+  $("#btnAtras").style.visibility = (fase===1 && paso===0) ? "hidden" : "visible";
+  const ultima = paso===PASOS.length-1;
+  $("#btnSig").textContent = ultima ? (fase===1 ? "Ver mis campos →" : "Ver mis resultados →") : "Siguiente →";
+  $("#aviso").textContent = "";
+  let h = "";
+  if(p.tipo==="f1"){
+    const q=p.q, v=R.f1[q.id]||{};
+    h = `<p class="fase-etq">Fase 1 · Lo que prefieres</p><h2>${esc(q.t)}</h2><p class="ayuda">Toca la que más te guste. Si quieres, toca una segunda opción. No hay respuestas buenas ni malas.</p><div class="opciones una f1ops">`;
+    h += ORDEN1[q.id].map(i=>{ const [k,t]=q.ops[i]; const n = v.p===k?1:(v.s===k?2:0);
+      return `<button type="button" class="op${n===2?" seg":""}" data-c="${esc(k)}" data-orden="${n}" aria-pressed="${n>0}"><span class="marca"></span><span>${esc(t)}</span></button>`; }).join("");
+    h += botonOpcion("NIN","Ninguna me atrae",!!v.n,false) + `</div>`;
+    h += `<p class="contador">${v.n?"Elegiste «Ninguna me atrae».":(v.p?(v.s?"1.ª y 2.ª opción elegidas.":"1.ª opción elegida. Puedes tocar una 2.ª, o seguir."):"")}</p>`;
+  } else if(p.tipo==="f2"){
+    const q=p.q, v=R.f2[q.id];
+    h = `<p class="fase-etq">Fase 2 · ${esc(CAMPOS[p.campo].n)}</p><h2>${esc(q.t)}</h2><p class="ayuda">Elige una opción.</p><div class="opciones una">`
+      + q.ops.map(([c,t])=>botonOpcion(c,t,v===c,false)).join("") + botonOpcion("NS","No estoy seguro",v==="NS",false) + `</div>`;
+  } else {
+    h = `<p class="fase-etq">Fase 2 · Sobre ti</p><h2>${p.titulo}</h2><p class="ayuda">${p.ayuda}</p>`;
+    if(p.tipo==="gustos"){
+      const lg=R.gusta.length>=p.max, ln=R.noGusta.length>=p.max;
+      h += `<div class="gustos">` + Object.entries(MATERIAS).map(([c,t])=>{
+        const g=R.gusta.includes(c), n=R.noGusta.includes(c);
+        return `<div class="gfila${g?" sig":""}${n?" sin":""}"><span class="gnom">${esc(t)}</span>
+          <button type="button" class="gb si op" data-c="G:${c}" aria-pressed="${g}" aria-label="Me gusta ${esc(t)}" ${(!g&&lg)?"disabled":""}>👍<span>Me gusta</span></button>
+          <button type="button" class="gb no op" data-c="N:${c}" aria-pressed="${n}" aria-label="No me gusta ${esc(t)}" ${(!n&&ln)?"disabled":""}>👎<span>No me gusta</span></button></div>`;
+      }).join("") + `</div><div class="contador">👍 ${R.gusta.length} de ${p.max} · 👎 ${R.noGusta.length} de ${p.max}</div>`;
+    } else if(p.tipo==="cuesta"){
+      const lleno=R.cuesta.length>=p.max;
+      h += `<div class="opciones">` + Object.entries(MATERIAS).map(([c,t])=>{ const a=R.cuesta.includes(c); return botonOpcion(c,t,a,!a&&lleno); }).join("") + `</div><div class="contador">${R.cuesta.length} de ${p.max} elegidas</div>`;
+    } else if(p.tipo==="habil"){
+      const lleno=R.habil.length>=p.max;
+      h += `<div class="opciones largas">` + Object.entries(HABILIDADES).map(([c,t])=>{ const a=R.habil.includes(c); return botonOpcion(c,t,a,R.habNS||(!a&&lleno)); }).join("")
+         + botonOpcion("NS","Todavía no lo sé",R.habNS,false) + `</div><div class="contador">${R.habil.length} de ${p.max} elegidas</div>`;
+    } else if(p.tipo==="incomoda"){
+      h += `<div class="gustos inc">` + Object.entries(INCOMODA).map(([c,t])=>{
+        const v=R.inc[c]||0;
+        return `<div class="gfila${v===1?" med":""}${v===2?" sin":""}"><span class="gnom">${esc(t)}</span>
+          <button type="button" class="gb md op" data-c="1:${c}" aria-pressed="${v===1}">Me incomoda</button>
+          <button type="button" class="gb no op" data-c="2:${c}" aria-pressed="${v===2}">No lo soporto</button></div>`;
+      }).join("") + `</div>`;
+    } else if(p.tipo==="tecno"){
+      h += `<div class="opciones una">` + Object.entries(TECNO).map(([c,t])=>botonOpcion(c,t,R.tecno===c,false)).join("") + `</div>`;
+    } else if(p.tipo==="futuro"){
+      const nombres=[...new Set(CARRERAS.filter(activa).map(c=>c.carrera))].sort((a,b)=>a.localeCompare(b,"es"));
+      h += `<div class="opciones largas">` + Object.entries(FUTURO).map(([c,o])=>botonOpcion(c,o.t,R.futuro===c,false)).join("") + `</div>
+        <div class="campo" style="margin-top:22px"><label for="enMente">¿Ya tienes una carrera en mente? (opcional)</label>
+        <select id="enMente"><option value="">Todavía no / prefiero no decir</option>${nombres.map(n=>`<option ${R.enMente===n?"selected":""}>${esc(n)}</option>`).join("")}</select></div>`;
+    }
+  }
+  $("#pregunta").innerHTML = h;
+  $("#pregunta").querySelectorAll(".op").forEach(b=>b.addEventListener("click",()=>clic(p,b.dataset.c)));
+  if(p.tipo==="futuro") $("#enMente").addEventListener("change",e=>R.enMente=e.target.value);
+}
+
+let avanceAuto=null;
+function clic(p,c){
+  if(p.tipo==="f1"){
+    const id=p.q.id, v=R.f1[id]||{}; let n;
+    if(c==="NIN") n = v.n ? {} : {n:true};
+    else if(v.p===c) n = v.s ? {p:v.s} : {};
+    else if(v.s===c) n = {p:v.p};
+    else if(!v.p) n = {p:c};
+    else n = {p:v.p, s:c};
+    if(n.p||n.n) R.f1[id]=n; else delete R.f1[id];
+    pintar(); return;
+  }
+  if(p.tipo==="f2"){ R.f2[p.q.id] = c; pintar(); auto(); return; }
+  if(p.tipo==="gustos"){
+    const [k,m]=c.split(":"), mi=(k==="G"?R.gusta:R.noGusta), otro=(k==="G"?R.noGusta:R.gusta), i=mi.indexOf(m);
+    if(i>=0) mi.splice(i,1); else if(mi.length<p.max){ mi.push(m); const j=otro.indexOf(m); if(j>=0) otro.splice(j,1); }
+  } else if(p.tipo==="cuesta"){
+    const i=R.cuesta.indexOf(c); if(i>=0) R.cuesta.splice(i,1); else if(R.cuesta.length<p.max) R.cuesta.push(c);
+  } else if(p.tipo==="habil"){
+    if(c==="NS"){ R.habNS=!R.habNS; if(R.habNS) R.habil=[]; }
+    else { const i=R.habil.indexOf(c); if(i>=0) R.habil.splice(i,1); else if(R.habil.length<p.max) R.habil.push(c); }
+  } else if(p.tipo==="incomoda"){
+    const [n,k]=c.split(":"); const v=+n; if(R.inc[k]===v) delete R.inc[k]; else R.inc[k]=v;
+  } else if(p.tipo==="tecno"){ R.tecno=c; }
+  else if(p.tipo==="futuro"){ R.futuro=c; }
+  pintar();
+}
+/* Las preguntas de una sola respuesta avanzan solas tras el toque */
+function auto(){ clearTimeout(avanceAuto); avanceAuto=setTimeout(()=>siguiente(),260); }
+
+function validar(){
+  const p=PASOS[paso];
+  if(p.tipo==="f1" && !R.f1[p.q.id]) return "Elige al menos una opción, o «Ninguna me atrae».";
+  if(p.tipo==="f2" && !R.f2[p.q.id]) return "Elige una opción, o «No estoy seguro».";
+  if(p.tipo==="gustos" && R.gusta.length===0) return "Marca al menos una materia que te guste 👍.";
+  if(p.tipo==="habil" && !R.habNS && R.habil.length===0) return "Elige al menos una opción, o «Todavía no lo sé».";
+  if(p.tipo==="tecno" && !R.tecno) return "Elige una opción.";
+  if(p.tipo==="futuro" && !R.futuro) return "Elige una opción, aunque sea «Todavía no lo sé».";
+  return "";
+}
+function siguiente(){
+  const err=validar(); if(err){ $("#aviso").textContent=err; return; }
+  if(paso<PASOS.length-1){ paso++; pintar(); window.scrollTo({top:0,behavior:"smooth"}); return; }
+  if(fase===1){ if(mostrarCampos()) REG.evento("fase1_fin", {afinidad:AF, indeciso:INDECISO, f1:f1Cod()}); } else mostrarResultados();
+}
+function atras(){
+  clearTimeout(avanceAuto);
+  if(paso>0){ paso--; pintar(); return; }
+  if(fase===2){ mostrarCampos(); }
+}
+
+/* ===== Fase 1: afinidad con cada campo ===== */
+function afinidades(){
+  const pts={}, max={};
+  Object.keys(CAMPOS).forEach(k=>{pts[k]=0; max[k]=0;});
+  F1.forEach(q=>{
+    const v=R.f1[q.id]||{};
+    q.ops.forEach(([k])=>{ max[k]+=2; });
+    if(v.p) pts[v.p]+=2;
+    if(v.s) pts[v.s]+=1;
+  });
+  const af={}; Object.keys(CAMPOS).forEach(k=>af[k]=max[k]?Math.round(pts[k]/max[k]*100):0);
+  return af;
+}
+function semilla(x){
+  const s=JSON.stringify([R.f1,R.f2,R.gusta,R.noGusta,R.cuesta,R.habil,R.inc,R.tecno,R.futuro,R.enMente])+"|"+x;
+  let h=2166136261; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0;
+}
+/* Grupos de empate: valores ordenados de mayor a menor; un elemento empata con el primero de su grupo si la diferencia es ≤ umbral */
+function gruposEmpate(lista, valor, umbral){
+  const g=[]; lista.forEach((x,i)=>{ if(i>0 && valor(g[g.length-1][0])-valor(x)<=umbral) g[g.length-1].push(x); else g.push([x]); }); return g;
+}
+let AF = {}, PRIM = {}, CAMPOS_SUGERIDOS = [], INDECISO = false, DESEMPATE = null, TOP3 = [];
+/* Se muestran solo los 3 campos más afines, sin empates:
+   A) a igual afinidad, gana el campo elegido más veces como 1.ª opción;
+   B) si aún hay un empate que decide qué campos entran en los 3 primeros puestos,
+      el estudiante ordena SOLO los campos empatados. Si todos los empatados caben, no se pregunta. */
+function analizarCampos(){
+  AF = afinidades();
+  PRIM = {}; Object.keys(CAMPOS).forEach(k=>PRIM[k]=0);
+  F1.forEach(q=>{ const v=R.f1[q.id]; if(v && v.p) PRIM[v.p]++; });
+  const cmp = (a,b)=> AF[b]-AF[a] || PRIM[b]-PRIM[a];
+  const orden = Object.keys(CAMPOS).sort((a,b)=>cmp(a,b) || semilla(a)-semilla(b));
+  const vals = orden.map(k=>AF[k]);
+  const ninguna = F1.filter(q=>R.f1[q.id]&&R.f1[q.id].n).length;
+  INDECISO = (vals[0]-vals[vals.length-1]) <= PESOS.indeciso || ninguna >= 3;
+  /* Grupos empatados que tocan los 3 primeros puestos */
+  const grupos = []; let pos = 0;
+  while(pos < 3){
+    const g = orden.filter(k=>cmp(k,orden[pos])===0);
+    grupos.push({miembros:g, cupos:Math.min(g.length, 3-pos)});
+    pos += g.length;
+  }
+  const previo = (R.desempate && R.desempate.grupos) || [];
+  const pend = [], hechos = [], top = [];
+  grupos.forEach(g=>{
+    if(g.miembros.length <= g.cupos){ top.push(...g.miembros); return; }
+    const clave = g.miembros.slice().sort().join(",");
+    const d = previo.find(x=>x.clave===clave && x.orden.length===g.cupos);
+    if(d){ top.push(...d.orden); hechos.push(d); }
+    else pend.push({clave, cupos:g.cupos, empatados:mezclar(g.miembros)});
+  });
+  /* Se conservan los órdenes que siguen valiendo; solo se pregunta por los grupos nuevos */
+  R.desempate = hechos.length ? {grupos:hechos} : null;
+  if(pend.length){ DESEMPATE = pend; TOP3 = []; CAMPOS_SUGERIDOS = []; return null; }
+  DESEMPATE = null; TOP3 = top.slice(0,3);
+  CAMPOS_SUGERIDOS = INDECISO ? [] : TOP3.filter(k=>AF[k] >= PESOS.minRecomendado);
+  return TOP3;
+}
+function recTxt(){
+  const n=CAMPOS_SUGERIDOS.length, base="Elige entre 1 y 3 campos para conocer sus carreras.";
+  if(!n) return base;
+  const t = n===1 ? "tu campo más afín" : `tus ${n} campos más afines`;
+  return base+" Te recomendamos "+t+", pero puedes elegir otros de esta lista.";
+}
+function mostrarDesempate(){
+  const grupos = DESEMPATE;
+  const sel = grupos.map(()=>[]);
+  const instr = g => g.cupos===g.empatados.length
+    ? "Tócalos en orden, del que <b>más</b> al que <b>menos</b> te atrae."
+    : (g.cupos===1 ? "Toca el que <b>más</b> te atrae." : `Toca, en orden, los <b>${g.cupos}</b> que más te atraen.`);
+  let h = `<p class="fase-etq">Fase 1 · Desempate</p><h2 class="serif">Ordena estos campos</h2>
+    <p class="ayuda">Estos campos quedaron con la misma afinidad. Tu orden decide cuáles y en qué lugar se muestran.</p>`;
+  grupos.forEach((g,gi)=>{
+    h += (grupos.length>1?`<p class="ayuda"><b>Grupo ${gi+1}:</b> ${instr(g)}</p>`:`<p class="ayuda">${instr(g)}</p>`)
+      + `<div class="campos orden-campos" data-g="${gi}">` + g.empatados.map(k=>`<button type="button" class="campo-fila" data-k="${k}">
+        <span class="num"></span><span class="cnom"><b>${esc(CAMPOS[k].n)}</b><small>${esc(CAMPOS[k].d)}</small></span></button>`).join("") + `</div>`;
+  });
+  h += `<div class="nav"><button class="btn btn-linea" id="btnVolverF1">← Revisar mis respuestas</button><div class="aviso-sel" id="avisoCampos"></div><button class="btn btn-verde" id="btnDesempate">Ver mis campos →</button></div>`;
+  $("#vistaTest").classList.add("hidden"); $("#vistaRes").classList.add("hidden"); $("#vistaCampos").classList.remove("hidden");
+  $("#campos").innerHTML = h;
+  const pintarNums = gi => {
+    $("#campos").querySelectorAll(`.orden-campos[data-g="${gi}"] .campo-fila`).forEach(b=>{
+      const i = sel[gi].indexOf(b.dataset.k);
+      b.querySelector(".num").textContent = i>=0 ? i+1 : "";
+      b.classList.toggle("sel", i>=0);
+    });
+  };
+  $("#campos").querySelectorAll(".orden-campos").forEach(cont=>{
+    const gi=+cont.dataset.g, g=grupos[gi];
+    cont.querySelectorAll(".campo-fila").forEach(b=>b.addEventListener("click",()=>{
+      const k=b.dataset.k, i=sel[gi].indexOf(k);
+      if(i>=0) sel[gi].splice(i);            /* quitar este y los posteriores */
+      else if(sel[gi].length<g.cupos){
+        sel[gi].push(k);
+        /* si solo queda uno por ordenar, se completa solo */
+        if(g.cupos===g.empatados.length && sel[gi].length===g.cupos-1) sel[gi].push(g.empatados.find(x=>!sel[gi].includes(x)));
+      } else { $("#avisoCampos").textContent = g.cupos===1 ? "Ya elegiste uno: tócalo de nuevo para cambiarlo." : `Ya ordenaste ${g.cupos}: toca uno para cambiarlo.`; return; }
+      $("#avisoCampos").textContent=""; pintarNums(gi);
+    }));
+  });
+  $("#btnVolverF1").addEventListener("click",()=>{ fase=1; armarFase1(); paso=PASOS.length-1; verTest(); });
+  $("#btnDesempate").addEventListener("click",()=>{
+    if(grupos.some((g,gi)=>sel[gi].length!==g.cupos)){ $("#avisoCampos").textContent = "Termina de ordenar los campos."; return; }
+    R.desempate = {grupos: ((R.desempate&&R.desempate.grupos)||[]).concat(grupos.map((g,gi)=>({clave:g.clave, orden:sel[gi].slice()})))};
+    mostrarCampos();
+    REG.evento("fase1_fin", {afinidad:AF, indeciso:INDECISO, f1:f1Cod()});
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function mostrarCampos(){
+  clearTimeout(avanceAuto);
+  fase=1;
+  const orden = analizarCampos();
+  if(!orden){ mostrarDesempate(); return false; }
+  R.campos = R.campos.filter(k=>orden.includes(k));
+  let h = `<p class="fase-etq">Resultado de la Fase 1</p><h2 class="serif">Tus campos de conocimiento afines</h2>
+    <p class="ayuda">Un <b>campo de conocimiento</b> agrupa carreras que estudian áreas afines, según la clasificación que usa el Consejo de Educación Superior (CES), basada en la de la UNESCO. Estos son los tuyos, de más a menos afines.</p>`;
+  if(INDECISO) h += `<div class="aviso-pocas"><p><b>Tus respuestas no muestran una preferencia clara entre los campos.</b> Es normal si todavía estás explorando. Estos son los 3 que más se acercan a lo que respondiste: elige los que quieras conocer mejor y seguimos con la Fase 2.</p></div>`;
+  h += `<div class="campos">` + orden.map(k=>{
+    const sel=R.campos.includes(k);
+    return `<label class="campo-fila${sel?" sel":""}"><input type="checkbox" value="${k}" ${sel?"checked":""}>
+      <span class="cnom"><b>${esc(CAMPOS[k].n)}${CAMPOS_SUGERIDOS.includes(k)?` <span class="rec">Recomendado</span>`:""}</b><small>${esc(CAMPOS[k].d)}</small></span>
+      <span class="cval"><span class="b"><span style="width:${Math.max(3,AF[k])}%"></span></span>
+      <span class="ctr">${AF[k]} % · afinidad ${tramo(AF[k]).toLowerCase()}</span></span></label>`;
+  }).join("") + `</div>`;
+  h += `<p class="ayuda" style="margin-top:14px">${recTxt()}</p>`
+    + (CAMPOS_SUGERIDOS.length?`<p><button class="btn btn-linea" id="btnRec" type="button">Usar los recomendados</button></p>`:"")
+    + `<div class="nav"><button class="btn btn-linea" id="btnVolverF1">← Revisar mis respuestas</button><div class="aviso-sel" id="avisoCampos"></div><button class="btn btn-verde" id="btnFase2">Continuar con la Fase 2 →</button></div>`;
+  $("#vistaTest").classList.add("hidden"); $("#vistaRes").classList.add("hidden"); $("#vistaCampos").classList.remove("hidden");
+  $("#campos").innerHTML = h;
+  $("#campos").querySelectorAll("input[type=checkbox]").forEach(i=>i.addEventListener("change",()=>{
+    const k=i.value;
+    R.usoRec=false;
+    if(i.checked){ if(R.campos.length>=3){ i.checked=false; $("#avisoCampos").textContent="Puedes elegir hasta 3 campos."; return; } R.campos.push(k); }
+    else R.campos=R.campos.filter(x=>x!==k);
+    i.closest(".campo-fila").classList.toggle("sel",i.checked); $("#avisoCampos").textContent="";
+  }));
+  const bR=$("#btnRec"); if(bR) bR.addEventListener("click",()=>{ R.campos=CAMPOS_SUGERIDOS.slice(); R.usoRec=true;
+    $("#campos").querySelectorAll("input[type=checkbox]").forEach(i=>{ i.checked=R.campos.includes(i.value); i.closest(".campo-fila").classList.toggle("sel",i.checked); });
+    $("#avisoCampos").textContent=""; });
+  $("#btnVolverF1").addEventListener("click",()=>{ fase=1; armarFase1(); paso=PASOS.length-1; verTest(); });
+  $("#btnFase2").addEventListener("click",()=>{
+    if(!R.campos.length){ $("#avisoCampos").textContent="Elige al menos un campo."; return; }
+    R.campos.sort((a,b)=>TOP3.indexOf(a)-TOP3.indexOf(b));
+    fase=2; armarFase2(); paso=0; verTest();
+    REG.evento("fase2_inicio", {campos:R.campos, usoRec:!!R.usoRec});
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+  return true;
+}
+function verTest(){ $("#vistaCampos").classList.add("hidden"); $("#vistaRes").classList.add("hidden"); $("#vistaTest").classList.remove("hidden"); pintar(); window.scrollTo({top:0}); }
+
+/* ===== Fase 2: puntaje de cada carrera ===== */
+function evaluar(c){
+  const r={c, puntos:0, si:[], ojo:[], excluida:false};
+  const exNo = c.ex.filter(x=>R.inc[x]===2);
+  if(exNo.length){ r.excluida=true; r.motivo=exNo; return r; }
+  /* Lo que quieres: afinidad del campo + aciertos en las preguntas del campo + futuro */
+  /* La matriz (columna «Respuestas de campo») dice qué opciones suman a cada carrera */
+  const cod = new Set(c.f2||[]);
+  const qs = (F2[c.campo]||[]).filter(q=>q.ops.some(o=>cod.has(q.id+"-"+o[0])));
+  const resp = qs.filter(q=>R.f2[q.id] && R.f2[q.id]!=="NS");
+  const hits = resp.filter(q=>cod.has(q.id+"-"+R.f2[q.id]));
+  r.f2 = resp.length ? hits.length/resp.length : 0.5;
+  const fc = R.futuro ? FUTURO[R.futuro].c : [];
+  const futB = fc.some(x=>c.p.includes(x)||c.s.includes(x)) ? 1 : 0;
+  r.afin = (AF[c.campo]||0)/100;
+  /* Lo que te gusta y en lo que eres bueno */
+  const mg=c.mat.filter(x=>R.gusta.includes(x) && !R.cuesta.includes(x));
+  const mr=c.mat.filter(x=>R.gusta.includes(x) && R.cuesta.includes(x));
+  const mc=c.mat.filter(x=>R.cuesta.includes(x) && !R.gusta.includes(x));
+  const mn=c.mat.filter(x=>R.noGusta.includes(x));
+  const cen=c.cen||"", w=x=>x===cen?2:1;
+  const matOrd=cen?[cen,...c.mat.filter(x=>x!==cen)]:c.mat;
+  const den=matOrd.slice(0,3).reduce((s,x)=>s+w(x),0);
+  const hab=c.hab||[], hb=hab.filter(x=>R.habil.includes(x));
+  r.pilar = {
+    quiero: PESOS.afinidad*r.afin + PESOS.campo*r.f2 + PESOS.futuro*futB,
+    gusta: den ? Math.min(1,(mg.reduce((s,x)=>s+w(x),0)+0.5*mr.reduce((s,x)=>s+w(x),0))/den) : 0,
+    bueno: hab.length ? hb.length/Math.min(hab.length,3) : 0
+  };
+  r.base = PESOS.pilar*(r.pilar.quiero+r.pilar.gusta+r.pilar.bueno);
+  let pen = mc.reduce((s,x)=>s+(x===cen?3:2),0) + mn.reduce((s,x)=>s+w(x),0);
+  /* Incomodidades graduadas */
+  const exMe = c.ex.filter(x=>R.inc[x]===1), alNo = c.al.filter(x=>R.inc[x]===2), alMe = c.al.filter(x=>R.inc[x]===1);
+  pen += 2*exMe.length + 2*alNo.length + alMe.length;
+  r.puntos = r.base - pen;
+  r.matProp = c.mat.length ? (mg.length+mr.length)/c.mat.length : 0;
+  /* Razones */
+  if(hits.length) r.si.push("Coincide con lo que elegiste sobre "+CAMPOS[c.campo].frase+": "+hits.map(q=>minus(q.ops.find(o=>o[0]===R.f2[q.id])[1])).join("; ")+".");
+  if(futB) r.si.push("Encaja con cómo te ves en 10 años: "+minus(FUTURO[R.futuro].t)+".");
+  if(cen && R.gusta.includes(cen)) r.si.push("Su materia central es "+MATERIAS[cen]+", que te gusta.");
+  const mgOtras=mg.filter(x=>x!==cen); if(mgOtras.length) r.si.push("Usa materias que te gustan: "+mgOtras.map(x=>MATERIAS[x]).join(", ")+".");
+  if(hb.length) r.si.push("Aprovecha lo que se te da bien: "+hb.map(x=>minus(HABILIDADES[x])).join("; ")+".");
+  if(mr.length) r.ojo.push("Necesita "+mr.map(x=>MATERIAS[x]).join(", ")+": te gusta aunque te cuesta, así que conviene reforzarla desde ahora.");
+  if(cen && R.noGusta.includes(cen)) r.ojo.push("Su materia central es "+MATERIAS[cen]+", y nos dijiste que no te gusta.");
+  const mn2=mn.filter(x=>x!==cen); if(mn2.length) r.ojo.push("También usa "+mn2.map(x=>MATERIAS[x]).join(", ")+", que no te gusta.");
+  if(mc.length) r.ojo.push("Necesita "+mc.map(x=>MATERIAS[x]).join(", ")+", y nos dijiste que se te hace difícil.");
+  if(exMe.length) r.ojo.push("La carrera exige "+exMe.map(x=>INCOMODA_TXT[x]).join(" y ")+", algo que te incomoda: piensa si podrías acostumbrarte.");
+  if(alNo.length) r.ojo.push("En algún momento implica "+alNo.map(x=>INCOMODA_TXT[x]).join(" y ")+", algo que nos dijiste que no soportas.");
+  if(alMe.length) r.ojo.push("En algún momento implica "+alMe.map(x=>INCOMODA_TXT[x]).join(" y ")+", algo que te incomoda.");
+  const tec=c.tec||"Media";
+  if(R.tecno==="ALTO" && tec==="Alta"){ r.puntos+=1; r.si.push("Exige un manejo tecnológico alto, y a ti te encanta la tecnología."); }
+  if(R.tecno==="BAJO" && tec==="Básica"){ r.puntos+=1; r.si.push("No exige un uso intensivo de tecnología, como prefieres."); }
+  if(R.tecno==="BAJO" && tec==="Alta"){ r.puntos-=2; r.ojo.push("Exige un manejo tecnológico alto, y prefieres usar la tecnología lo menos posible."); }
+  if(R.tecno==="BAJO" && c.modalidad==="En línea"){ r.puntos-=1; r.ojo.push("Es en línea: necesitarás manejar plataformas virtuales con frecuencia."); }
+  if(R.enMente && c.carrera===R.enMente){ r.puntos+=1; r.si.push("Es la carrera que tienes en mente."); }
+  r.pct = Math.max(0, Math.min(100, Math.round(r.puntos/(3*PESOS.pilar)*100)));
+  return r;
+}
+function ordenar(a,b){
+  return b.puntos-a.puntos || b.f2-a.f2 || b.afin-a.afin || b.matProp-a.matProp || semilla(a.c.id)-semilla(b.c.id) || a.c.id.localeCompare(b.c.id);
+}
+function calcular(){
+  const ev = CARRERAS.filter(c=>activa(c) && R.campos.includes(c.campo)).map(evaluar);
+  const grupos={};
+  ev.filter(e=>!e.excluida).forEach(e=>{ (grupos[e.c.carrera]=grupos[e.c.carrera]||[]).push(e); });
+  const lista = Object.values(grupos).map(g=>{ g.sort(ordenar); return {mejor:g[0], otras:g.slice(1)}; }).sort((a,b)=>ordenar(a.mejor,b.mejor));
+  const excl={}; ev.filter(e=>e.excluida).forEach(e=>{ excl[e.c.carrera]=e.motivo; });
+  return {lista, excl};
+}
+function frasesUnidas(a){ return a.length<2 ? a.join("") : a.slice(0,-1).join(", ")+" y "+a[a.length-1]; }
+
+function resumenPerfil(){
+  const p=[];
+  p.push(`<p><b>Tus campos:</b> ${R.campos.map(k=>`${esc(CAMPOS[k].n)} (${AF[k]} %)`).join(" · ")}.</p>`);
+  p.push(`<p><b>Te gustan:</b> ${R.gusta.map(x=>MATERIAS[x]).join(", ")}.</p>`);
+  if(R.noGusta.length) p.push(`<p><b>No te gustan:</b> ${R.noGusta.map(x=>MATERIAS[x]).join(", ")}.</p>`);
+  if(R.cuesta.length) p.push(`<p><b>Te cuestan:</b> ${R.cuesta.map(x=>MATERIAS[x]+(R.gusta.includes(x)?" (aunque te gusta)":"")).join(", ")}.</p>`);
+  if(R.habil.length) p.push(`<p><b>Eres bueno en:</b> ${R.habil.map(x=>minus(HABILIDADES[x])).join("; ")}.</p>`);
+  const no=Object.keys(R.inc).filter(k=>R.inc[k]===2), me=Object.keys(R.inc).filter(k=>R.inc[k]===1);
+  if(no.length) p.push(`<p><b>No soportas:</b> ${no.map(x=>INCOMODA_TXT[x]).join(", ")}.</p>`);
+  if(me.length) p.push(`<p><b>Te incomoda:</b> ${me.map(x=>INCOMODA_TXT[x]).join(", ")}.</p>`);
+  if(R.tecno) p.push(`<p><b>Con la tecnología:</b> ${minus(TECNO[R.tecno])}.</p>`);
+  if(R.futuro) p.push(`<p><b>Te ves en 10 años:</b> ${minus(FUTURO[R.futuro].t)}.</p>`);
+  return p.join("");
+}
+
+let ULTIMO_TOP = [];
+function mostrarResultados(){
+  clearTimeout(avanceAuto);
+  const {lista, excl} = calcular();
+  /* Las primeras posiciones, sin partir un empate: si la 3.ª empata con la 4.ª (o más), se muestran juntas (máx. 5) */
+  const grupos = gruposEmpate(lista, t=>t.mejor.puntos, PESOS.empateCarreras);
+  const top=[], etiq=[];
+  const nombresPos=["Mayor coincidencia con tus respuestas","Segunda mayor coincidencia","Tercera mayor coincidencia","Cuarta mayor coincidencia","Quinta mayor coincidencia"];
+  grupos.forEach((g,n)=>{ if(top.length>=3) return; g.slice(0,5-top.length).forEach(t=>{ top.push(t); etiq.push({n, emp:g.length>1}); }); });
+  const alts = lista.slice(top.length, top.length+3);
+  let h = `<div class="res-cab"><h2 class="serif">Tus resultados</h2><span class="chip">Entre ${lista.length} carreras de tus campos</span></div>
+    <div class="perfil"><h3>Tu perfil</h3>${resumenPerfil()}</div>`;
+  const camposTop = [...new Set(top.map(t=>t.mejor.c.campo))];
+  if(camposTop.length>=2) h += `<div class="combina"><p><b>Tus resultados combinan ${frasesUnidas(camposTop.map(k=>CAMPOS[k].frase))}.</b> No es una contradicción: tienes intereses en campos distintos, y en cada uno hay carreras que encajan contigo.</p></div>`;
+  if(top.some((t,i)=>etiq[i].emp)) h += `<p class="nota-emp">Las carreras marcadas como <span class="emp">empate</span> obtuvieron prácticamente el mismo puntaje: ninguna es más recomendable que la otra según tus respuestas.</p>`;
+  h += `<div class="top3">`;
+  top.forEach((t,i)=>{
+    const e=t.mejor, c=e.c, eq=etiq[i];
+    const esPuente = c.puente && R.campos.includes(c.puente);
+    h += `<article class="carrera r${Math.min(eq.n+1,3)}"><span class="rank">${nombresPos[eq.n]}${eq.emp?" · empate":""}</span>
+      <h3>${esc(c.carrera)}</h3>
+      <div class="chips"><span class="chip mod">${esc(c.modalidad)}</span><span class="chip">${esc(c.titulo)}</span><span class="chip">${esc(c.duracion)}</span></div>
+      <div class="chips"><span class="chip afin">${e.pct} % · afinidad ${tramo(e.pct).toLowerCase()}</span><span class="chip campo">${esc(CAMPOS[c.campo].n)}</span>${esPuente?`<span class="chip puente">Carrera puente: une ${esc(CAMPOS[c.campo].frase)} y ${esc(CAMPOS[c.puente].frase)}</span>`:""}</div>
+      <div class="pilares">${[["quiero","Lo que quieres"],["gusta","Lo que te gusta"],["bueno","En lo que eres bueno"]].map(([k,n])=>`<div class="pilar"><span>${n}</span><div class="b"><span style="width:${Math.max(4,Math.round(e.pilar[k]*100))}%"></span></div></div>`).join("")}</div>
+      <ul class="razones">${e.si.map(s=>`<li class="si">${esc(s)}</li>`).join("")}${e.ojo.map(s=>`<li class="ojo">${esc(s)}</li>`).join("")}</ul>
+      ${t.otras.length?`<div class="otras-mod">También disponible en modalidad: ${t.otras.map(o=>o.c.url?`<a href="${esc(o.c.url)}" target="_blank" rel="noopener">${esc(o.c.modalidad.toLowerCase())}</a>`:esc(o.c.modalidad.toLowerCase())).join(", ")}.</div>`:""}
+      ${c.url?`<a class="btn-malla" href="${esc(c.url)}" target="_blank" rel="noopener">Ver la malla y más detalles de esta carrera en utm.edu.ec ↗</a>`:""}
+    </article>`;
+  });
+  h += `</div>`;
+  if(!top.length) h += `<div class="aviso-pocas"><p><b>No encontramos carreras en tus campos que vayan con tus respuestas.</b> Puedes volver a la Fase 1 y elegir otros campos, o conversar con el equipo de orientación del Instituto de Admisión y Nivelación.</p></div>`;
+  const puentes = lista.filter(t=>t.mejor.c.puente && R.campos.includes(t.mejor.c.puente) && !top.includes(t));
+  if(puentes.length) h += `<div class="combina"><p><b>Carreras puente entre tus campos:</b> ${puentes.map(t=>`${esc(t.mejor.c.carrera)} (une ${esc(CAMPOS[t.mejor.c.campo].frase)} y ${esc(CAMPOS[t.mejor.c.puente].frase)})`).join("; ")}.</p></div>`;
+  if(alts.length){
+    h += `<h3 class="sub">Otras carreras cercanas a tu perfil</h3><div class="alts">` + alts.map(t=>{
+      const c=t.mejor.c; return `<div class="alt"><b>${esc(c.carrera)}</b>${c.url?`<a class="mini-malla" href="${esc(c.url)}" target="_blank" rel="noopener">Ver malla ↗</a>`:""}<small>${esc(CAMPOS[c.campo].n)} · ${esc(c.modalidad)}${t.otras.length?" (también "+t.otras.map(o=>o.c.modalidad.toLowerCase()).join(", ")+")":""} · afinidad ${t.mejor.pct} %</small></div>`;
+    }).join("") + `</div>`;
+  }
+  h += `<p class="enlace-utm">Conoce todas las carreras, sus mallas y requisitos en la <a href="https://utm.edu.ec/oferta-academica/grado/facultades" target="_blank" rel="noopener">oferta académica oficial de la UTM</a>.</p>`;
+  const nEx=Object.keys(excl).length;
+  if(nEx) h += `<details class="desc"><summary>Carreras que no te mostramos por lo que no soportas (${nEx})</summary><ul>` +
+    Object.entries(excl).sort((a,b)=>a[0].localeCompare(b[0],"es")).map(([n,m])=>`<li>${esc(n)}: implica ${m.map(x=>INCOMODA_TXT[x]).join(" y ")}.</li>`).join("") + `</ul></details>`;
+  h += `<div class="acciones"><button class="btn btn-verde" id="btnGuardar">Imprimir o guardar en PDF</button><button class="btn btn-linea" id="btnCampos">← Cambiar mis campos</button><button class="btn btn-linea" id="btnOtraVez">Hacer el test otra vez</button></div>
+    <div class="opinion" id="opinion">
+      <h3>¿Te pareció acertado este resultado?</h3>
+      <div class="ops3">${["Sí","En parte","No"].map(v=>botonOpcion(v,v,OP.valoracion===v,false)).join("")}</div>
+      <div id="opEsperada" class="campo ${OP.valoracion && OP.valoracion!=="Sí"?"":"hidden"}"><label for="esperada">¿Qué carrera esperabas que te saliera? (opcional)</label>
+        <select id="esperada"><option value="">Prefiero no decir</option>${[...new Set(CARRERAS.filter(activa).map(c=>c.carrera))].sort((a,b)=>a.localeCompare(b,"es")).map(n=>`<option>${esc(n)}</option>`).join("")}</select></div>
+      <p class="privnota">Es <b>voluntario</b>. <button type="button" class="linkbtn" id="verPriv">Ver qué se registra</button></p>
+      <button class="btn btn-verde" id="btnOpinion" ${OP.valoracion?"":"disabled"}>Enviar opinión</button>
+      <div id="opEstado" class="contador"></div>
+    </div>
+    <p class="nota">Este resultado es una orientación, no un diagnóstico ni una decisión. Conversa con el equipo de orientación del Instituto de Admisión y Nivelación y revisa la malla de cada carrera antes de postular. Datos de la oferta académica actualizados al ${esc(CONFIG.fechaDatos)}.</p>`;
+  $("#vistaTest").classList.add("hidden"); $("#vistaCampos").classList.add("hidden"); $("#vistaRes").classList.remove("hidden");
+  $("#resultado").innerHTML = h;
+  ULTIMO_TOP = top.map(t=>t.mejor.c.id);
+  REG.evento("resultado", Object.assign(respuestas(), {top:ULTIMO_TOP}));
+  $("#btnOtraVez").addEventListener("click", reiniciar);
+  $("#btnCampos").addEventListener("click", mostrarCampos);
+  prepararGuardar();
+  $("#opinion").querySelectorAll(".ops3 .op").forEach(b=>b.addEventListener("click",()=>{
+    OP.valoracion=b.dataset.c;
+    $("#opinion").querySelectorAll(".ops3 .op").forEach(x=>x.setAttribute("aria-pressed", x===b));
+    $("#opEsperada").classList.toggle("hidden", OP.valoracion==="Sí");
+    $("#btnOpinion").disabled=false;
+  }));
+  $("#verPriv").addEventListener("click",()=>$("#privacidad").scrollIntoView({behavior:"smooth"}));
+  $("#btnOpinion").addEventListener("click", enviarOpinion);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* En claude.ai la página corre en un marco donde window.print no funciona:
+   allí se ofrece descargar el resultado como archivo (capacidad "downloads"). */
+const EN_CLAUDE = typeof window.claude !== "undefined";
+const EN_APPS = typeof google !== "undefined" && google.script && google.script.run;
+async function prepararGuardar(){
+  const b=$("#btnGuardar"); if(!b) return;
+  if(!EN_CLAUDE){ b.onclick=()=>window.print(); return; }
+  b.textContent="Descargar mi resultado"; b.disabled=true;
+  let dl=null; try{ dl = await window.claude.use("downloads"); }catch(e){}
+  if(!dl){ b.classList.add("hidden"); return; }
+  b.disabled=false;
+  b.onclick=async()=>{
+    const cont=$("#resultado").cloneNode(true);
+    cont.querySelectorAll(".acciones,.opinion,details.desc").forEach(x=>x.remove());
+    const estilos=[...document.querySelectorAll("style")].map(s=>s.textContent).join("\n");
+    const html=`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Mi resultado – Test vocacional IAN-UTM</title><style>${estilos}</style></head><body><header class="top"><div class="wrap">${document.querySelector("header.top .wrap").innerHTML}</div></header><section class="test" style="min-height:0"><div class="wrap"><div class="card">${cont.innerHTML}</div></div></section></body></html>`;
+    try{ await dl.save({filename:"resultado-test-vocacional-UTM.html", data:html}); }catch(e){}
+  };
+}
+const OP = {valoracion:null};
+
+/* ===== Registro de uso (solo en la versión de Apps Script) =====
+   Nada se envía antes de pulsar «Comenzar el test». El servidor decide si el registro está
+   activo (propiedad REGISTRO_ACTIVO del script): mientras no lo esté, descarta los eventos. */
+function f1Cod(){ const o=Object.fromEntries(Object.entries(R.f1).map(([k,v])=>[k, v.n?"NIN":(v.p+(v.s?">"+v.s:""))])); if(R.desempate) o.DES=R.desempate.grupos.map(g=>g.orden.join(">")).join(">"); return o; }
+function respuestas(){ return {campos:R.campos, usoRec:!!R.usoRec, afinidad:AF, indeciso:INDECISO, f1:f1Cod(), f2:R.f2, gusta:R.gusta, noGusta:R.noGusta, cuesta:R.cuesta, habil:R.habil, inc:R.inc, tecno:R.tecno, futuro:R.futuro, enMente:R.enMente}; }
+const REG = (()=>{
+  const ABC="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+  const azar = n => { const a=new Uint32Array(n); (window.crypto||window.msCrypto).getRandomValues(a); return [...a].map(x=>ABC[x%ABC.length]).join(""); };
+  const leer = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } };
+  const guardar = (k,v) => { try{ localStorage.setItem(k,v); }catch(e){} };
+  let disp = leer("tvutm_disp"); if(!/^D-[A-Z0-9]{6}$/.test(disp||"")){ disp="D-"+azar(6); guardar("tvutm_disp",disp); }
+  let jornada = "", cod = "", pend = [];
+  const R_ = {sesion:"", intento:0};
+  if(EN_APPS && google.script.url) try{ google.script.url.getLocation(l=>{ const j=String((l.parameter||{}).j||"").toUpperCase(); if(/^[A-Z0-9_-]{1,40}$/.test(j)) jornada=j; }); }catch(e){}
+  /* Dos vías de envío: dentro de Apps Script usa google.script.run; insertado en otra página
+     (Google Sites, web institucional) envía por POST al mismo script, sin cookies de Google,
+     para que no falle en teléfonos con varias cuentas abiertas. */
+  const POR_POST = !EN_APPS && !EN_CLAUDE && !!CONFIG.urlRegistro;
+  function vaciarPend(){ const p=pend; pend=[]; p.forEach(enviar); }
+  function enviar(ev){
+    if(EN_APPS){
+      google.script.run.withSuccessHandler(r=>{ if(r==="ok"||r==="inactivo") vaciarPend(); })
+        .withFailureHandler(()=>{ if(pend.length<50) pend.push(ev); }).registrarEvento(JSON.stringify(ev));
+    } else if(POR_POST){
+      fetch(CONFIG.urlRegistro,{method:"POST",mode:"no-cors",credentials:"omit",keepalive:true,
+        headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({tipo:"evento",datos:ev})})
+        .then(vaciarPend).catch(()=>{ if(pend.length<50) pend.push(ev); });
+    }
+  }
+  window.addEventListener("online",vaciarPend);
+  R_.nuevoIntento = ()=>{
+    R_.intento = (parseInt(leer("tvutm_int"),10)||0)+1; guardar("tvutm_int", String(R_.intento));
+    R_.sesion = "S-"+azar(8); cod = "";
+    R_.evento("inicio", {});
+  };
+  R_.codigo = ()=> cod || (cod = "UTM-"+azar(5));
+  R_.evento = (tipo, datos)=>{
+    if((!EN_APPS && !POR_POST) || !R_.sesion) return;
+    const ev = Object.assign({}, datos, {evento:tipo, version:CONFIG.version, jornada, dispositivo:disp, intento:R_.intento, sesion:R_.sesion,
+      codigo: tipo==="resultado"||tipo==="opinion" ? R_.codigo() : ""});
+    if(DATOS.autorizo && (tipo==="inicio"||tipo==="resultado")) Object.assign(ev, {cedula:DATOS.cedula, anio:DATOS.anio});
+    enviar(ev);
+  };
+  return R_;
+})();
+async function enviarOpinion(){
+  const est=$("#opEstado"), btn=$("#btnOpinion");
+  if((!CONFIG.urlRegistro && !EN_APPS) || EN_CLAUDE){ est.textContent = EN_CLAUDE ? "Esta es una versión de prueba: el registro de opiniones se activará cuando el test esté en el dominio institucional." : "El registro de opiniones aún no está activado en esta versión del test."; return; }
+  const datos = Object.assign({version:CONFIG.version, valoracion:OP.valoracion, esperada: OP.valoracion==="Sí" ? "" : $("#esperada").value,
+    top:ULTIMO_TOP, sesion:REG.sesion, codigo:REG.codigo()}, respuestas());
+  REG.evento("opinion", {valoracion:datos.valoracion, esperada:datos.esperada});
+  btn.disabled=true; est.textContent="Enviando…";
+  const gracias=()=>{ $("#opinion").innerHTML='<h3>¡Gracias!</h3><p class="ok">Tu opinión nos ayuda a mejorar el test.</p>'; };
+  const fallo=()=>{ btn.disabled=false; est.textContent="No se pudo enviar. Revisa tu conexión e inténtalo otra vez."; };
+  if(EN_APPS){
+    google.script.run.withSuccessHandler(r=>{ r==="ok" ? gracias() : fallo(); }).withFailureHandler(fallo).registrarOpinion(JSON.stringify(datos));
+    return;
+  }
+  try{
+    await fetch(CONFIG.urlRegistro,{method:"POST",mode:"no-cors",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(datos)});
+    $("#opinion").innerHTML='<h3>¡Gracias!</h3><p class="ok">Tu opinión nos ayuda a mejorar el test.</p>';
+  }catch(e){ btn.disabled=false; est.textContent="No se pudo enviar. Revisa tu conexión e inténtalo otra vez."; }
+}
+function reiniciar(){
+  OP.valoracion=null; ORDEN1={};
+  Object.assign(R,{f1:{}, desempate:null, campos:[], usoRec:false, f2:{}, gusta:[], noGusta:[], cuesta:[], habil:[], habNS:false, inc:{}, tecno:null, futuro:null, enMente:""});
+  fase=1; armarFase1(); paso=0; verTest();
+  REG.nuevoIntento();
+}
+
+/* ===== Aviso y autorización de datos ===== */
+const DATOS = {anio:null, cedula:"", autorizo:false};
+function cedulaValida(c){
+  if(!/^\d{10}$/.test(c)) return false;
+  const prov=+c.slice(0,2); if(!((prov>=1&&prov<=24)||prov===30) || +c[2]>5) return false;
+  let s=0; for(let i=0;i<9;i++){ let d=+c[i]*(i%2?1:2); if(d>9) d-=9; s+=d; }
+  return (10-s%10)%10 === +c[9];
+}
+function edadAviso(){
+  const a=$("#anio").value.trim(), hoy=new Date().getFullYear();
+  if(!/^\d{4}$/.test(a) || +a<hoy-100 || +a>hoy-5) return null;
+  const dif=hoy-(+a);
+  if(dif>15) return "mayor";
+  if(dif<15) return "menor";
+  return CUMPLIO===null ? "duda" : (CUMPLIO ? "mayor" : "menor");
+}
+let CUMPLIO=null;
+function pintarAviso(){
+  const e=edadAviso();
+  const a=$("#anio").value.trim();
+  $("#boxCumplio").classList.toggle("hidden", !(/^\d{4}$/.test(a) && new Date().getFullYear()-(+a)===15));
+  $("#boxCedula").classList.toggle("hidden", e!=="mayor");
+  $("#btnSinAutorizar").classList.toggle("hidden", e!=="mayor");
+  $("#avisoDatos").textContent="";
+}
+function empezarTest(){
+  $("#vistaAviso").classList.add("hidden"); fase=1; armarFase1(); paso=0; verTest(); REG.nuevoIntento();
+}
+$("#opsCumplio").innerHTML = botonOpcion("SI","Sí",false,false)+botonOpcion("NO","No",false,false);
+$("#opsCumplio").querySelectorAll(".op").forEach(b=>b.addEventListener("click",()=>{
+  CUMPLIO = b.dataset.c==="SI";
+  $("#opsCumplio").querySelectorAll(".op").forEach(x=>x.setAttribute("aria-pressed", x===b)); pintarAviso();
+}));
+$("#anio").addEventListener("input",()=>{ $("#anio").value=$("#anio").value.replace(/\D/g,""); CUMPLIO=null; $("#opsCumplio").querySelectorAll(".op").forEach(x=>x.setAttribute("aria-pressed","false")); pintarAviso(); });
+$("#cedula").addEventListener("input",()=>{ $("#cedula").value=$("#cedula").value.replace(/\D/g,""); $("#avisoDatos").textContent=""; });
+$("#btnComenzar").addEventListener("click",()=>{ $("#vistaInicio").classList.add("hidden"); $("#vistaAviso").classList.remove("hidden"); pintarAviso(); window.scrollTo({top:0}); });
+$("#btnIniciar").addEventListener("click",()=>{
+  const e=edadAviso();
+  if(!e){ $("#avisoDatos").textContent="Escribe tu año de nacimiento (4 dígitos)."; return; }
+  if(e==="duda"){ $("#avisoDatos").textContent="Responde si ya cumpliste 15 años."; return; }
+  if(e==="menor"){ Object.assign(DATOS,{anio:null, cedula:"", autorizo:false}); empezarTest(); return; }
+  const c=$("#cedula").value.trim();
+  if(!cedulaValida(c)){ $("#avisoDatos").textContent="Revisa tu número de cédula: debe tener 10 dígitos válidos."; return; }
+  if(!$("#chkAutoriza").checked){ $("#avisoDatos").textContent="Marca la casilla para autorizar, o elige «Continuar sin autorizar»."; return; }
+  Object.assign(DATOS,{anio:+$("#anio").value, cedula:c, autorizo:true}); empezarTest();
+});
+$("#btnSinAutorizar").addEventListener("click",()=>{ Object.assign(DATOS,{anio:null, cedula:"", autorizo:false}); empezarTest(); });
+$("#btnAtras").addEventListener("click", atras);
+$("#btnSig").addEventListener("click", ()=>{ clearTimeout(avanceAuto); siguiente(); });
+
+/* ===== Lectura opcional de la matriz desde Google Sheets (misma estructura que la Claude Sheet) ===== */
+function parseCSV(t){
+  const filas=[]; let f=[], v="", q=false;
+  for(let i=0;i<t.length;i++){
+    const ch=t[i];
+    if(q){ if(ch==='"'){ if(t[i+1]==='"'){v+='"';i++;} else q=false; } else v+=ch; }
+    else if(ch==='"') q=true;
+    else if(ch===','){ f.push(v); v=""; }
+    else if(ch==='\n'||ch==='\r'){ if(ch==='\r'&&t[i+1]==='\n') i++; f.push(v); filas.push(f); f=[]; v=""; }
+    else v+=ch;
+  }
+  if(v!==""||f.length){ f.push(v); filas.push(f); }
+  return filas;
+}
+const lista = s => (s||"").split(",").map(x=>x.trim()).filter(Boolean);
+async function cargarMatriz(){
+  if(!CONFIG.urlMatrizCSV) return;
+  try{
+    const resp = await fetch(CONFIG.urlMatrizCSV,{cache:"no-store"});
+    if(!resp.ok) throw new Error(resp.status);
+    const filas = parseCSV(await resp.text()).slice(1).filter(f=>f[0]&&f[1]);
+    const datos = filas.map(f=>({id:f[0].trim(),carrera:f[1].trim(),modalidad:f[2].trim(),campo:(f[3]||"").trim().slice(0,2),puente:(f[4]||"").trim().slice(0,2),
+      f2:lista(f[5]),p:lista(f[6]),s:lista(f[7]),mat:lista(f[8]),cen:(f[9]||"").trim(),hab:lista(f[10]),ex:lista(f[11]),al:lista(f[12]),tec:(f[13]||"Media").trim(),
+      estado:(f[14]||"Activa").trim(),titulo:(f[15]||"").trim(),duracion:(f[16]||"").trim(),url:(f[17]||"").trim(),obs:(f[19]||"").trim()}));
+    if(datos.length){ CARRERAS = datos; CONFIG.fechaDatos = new Date().toLocaleDateString("es-EC"); }
+  }catch(e){ console.warn("No se pudo leer la matriz en línea; se usan los datos incluidos.", e); }
+  $("#nCarreras").textContent = CARRERAS.filter(activa).length;
+}
+$("#nCarreras").textContent = CARRERAS.filter(activa).length;
+cargarMatriz();
+
+</script>
+</body>
+</html>
